@@ -87,6 +87,22 @@ function Format-Money {
   return $Currency + ' ' + $amount
 }
 
+function ConvertTo-IsoUtcString {
+  param($Value)
+  if ($null -eq $Value) { return $null }
+  if ($Value -is [datetime]) {
+    return $Value.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", $Invariant)
+  }
+  $text = [string]$Value
+  if (-not $text) { return $null }
+  $parsed = [datetime]::MinValue
+  $styles = [System.Globalization.DateTimeStyles]::AssumeUniversal -bor [System.Globalization.DateTimeStyles]::AdjustToUniversal
+  if ([datetime]::TryParse($text, $Invariant, $styles, [ref]$parsed)) {
+    return $parsed.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", $Invariant)
+  }
+  return $text
+}
+
 function Get-TaskModuleAvailable {
   return [bool](Get-Command -Name 'Register-ScheduledTask' -ErrorAction SilentlyContinue)
 }
@@ -273,8 +289,12 @@ if ($null -ne $prev) {
   if ($null -ne $prev.lastCheckedAt) { $hasPrev = $true }
   if ($null -ne $prev.onSale) { $prevOnSale = [bool]$prev.onSale }
   if ($null -ne $prev.discountPercent) { $prevCut = [int]$prev.discountPercent }
-  if ($null -ne $prev.saleSince) { $prevSaleSince = [string]$prev.saleSince }
-  if ($prev.PSObject.Properties['saleEnd'] -and $null -ne $prev.saleEnd) { $prevSaleEnd = [string]$prev.saleEnd }
+  # PowerShell 7's ConvertFrom-Json auto-parses ISO timestamps into DateTime
+  # objects. Always normalise them back to UTC ISO-8601 before reusing them,
+  # otherwise ConvertTo-Json would write culture-specific strings like
+  # "12/17/2026 19:54:13" and the page would misread the times.
+  if ($null -ne $prev.saleSince) { $prevSaleSince = ConvertTo-IsoUtcString $prev.saleSince }
+  if ($prev.PSObject.Properties['saleEnd'] -and $null -ne $prev.saleEnd) { $prevSaleEnd = ConvertTo-IsoUtcString $prev.saleEnd }
   if ($null -ne $prev.checkCount) { $prevCount = [int]$prev.checkCount }
   if ($null -ne $prev.history) { $history = @($prev.history) }
   if ($null -ne $prev.events) { $events = @($prev.events) }
