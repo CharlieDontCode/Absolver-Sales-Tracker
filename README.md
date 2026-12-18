@@ -1,6 +1,6 @@
 # Absolver — Steam Sale Archive, Player Pulse & Calendar (2017–2027)
 
-A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `473690`) has been on sale on Steam, from the July 2017 pre-order offer through the **Steam Winter Sale ending January 4, 2027** — plus an expandable facts & statistics module (sale statistics, price patterns and player-base analysis) and a small PowerShell tracker that keeps checking the live price. The folder is ready to publish free on **GitHub Pages**, with an included **GitHub Actions workflow** that runs the tracker every day in the cloud at no cost.
+A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `473690`) has been on sale on Steam, from the July 2017 pre-order offer through the **Steam Winter Sale ending January 4, 2027** — plus an expandable facts & statistics module (sale statistics, price patterns and player-base analysis) and a small PowerShell tracker that keeps checking the live price. It is published free on **GitHub Pages** at **https://charliedontcode.github.io/Absolver-Sales-Tracker/**, with an included **GitHub Actions workflow** that runs the tracker every day in the cloud at no cost.
 
 **Open `index.html` in any modern browser.** Everything needed for the archive (data, styles, scripts, fonts, chart artwork and player statistics) is embedded in that single file; it works offline. No build step or server is required to view it.
 
@@ -81,85 +81,11 @@ Deep links work too: loading or clicking `#facts`, `#overview`, `#insights` or `
 
 ---
 
-## The live tracker: local or free in the cloud
+## The live tracker
 
 Browsers cannot call Steam's price API directly from a local file or static page (Steam sends no CORS header, and JSONP is not supported), so a small PowerShell script does the checking instead. **No API key, no third-party service and no administrator rights are required** — only PowerShell (Windows PowerShell 5.1+ locally, or PowerShell 7 on the GitHub Actions runner) and an internet connection.
 
 The page reads `tracker-status.js`. If that file contains a check less than 48 hours old **and** newer than the archive snapshot, the hero card, nav pill and Tracker section switch to live data. If it is old or missing, the page falls back to the baked-in archive snapshot. The tracker keeps the archive itself untouched.
-
-### Free daily cloud checks (GitHub Actions) — recommended once hosted
-
-**If you use GitHub, you do not need to run the local PowerShell check or install the Windows scheduled task at all** — skip the two local sections below. Commit and push the folder as-is, enable Pages and read/write workflow permissions, and the included workflow does everything in the cloud. The local commands are only for testing offline or refreshing a copy that is not hosted on GitHub.
-
-The repository includes `.github/workflows/track-sale.yml`. Once the folder is pushed to a public GitHub repository with Pages and Actions enabled (see [Hosting it publicly for free](#hosting-it-publicly-for-free)), the workflow does the checking for you:
-
-- **Schedule:** every day at **09:17 UTC** (`cron: "17 9 * * *"`). GitHub may start scheduled jobs a few minutes late; that is fine for a 48-hour freshness window.
-- **Manual:** **Actions → Track Absolver Steam sale → Run workflow** checks immediately.
-- **On relevant pushes:** pushing a change to `track-absolver.ps1` or the workflow file triggers a run, so the first deploy after setup starts the live status right away.
-- **What it does:** checks out the repo on a free `ubuntu-latest` runner, runs `pwsh ./track-absolver.ps1 -Quiet` against Steam's public US price endpoint, and if `tracker-state.json` / `tracker-status.js` changed, commits and pushes them as `github-actions[bot]`.
-- **Why the site updates:** GitHub Pages redeploys from the branch after the bot's commit, so visitors load a fresh `tracker-status.js` and the hero card/nav/tracker panel show the live price. When a future sale starts, the first daily check after it begins switches the hero card to the new discount; when a sale ends, the next check switches it to “Regular price”.
-- **No PC required:** it runs on GitHub's servers, so your computer can be off. Nothing in the page calls Steam from the visitor's browser.
-
-**Setup requirement:** allow the workflow to push by going to **Settings → Actions → General → Workflow permissions → Read and write permissions → Save**. If that is left read-only, the price check still runs but the commit step fails; in that case either change the setting or run the tracker locally and commit the two files yourself. If GitHub pauses scheduled workflows after a long period without repository activity, open the **Actions** tab and run the workflow once to wake it up.
-
-**Cost:** $0. GitHub Actions is free for public repositories on standard GitHub-hosted runners (including `ubuntu-latest`), and the script uses only Steam's free, keyless public endpoint. There is no paid API, no external server, no database and no credit card involved.
-
-The bundled `tracker-status.js` already contains fresh checks from December 18, 2026, so the page opens in live mode before the first workflow run. After 48 hours without a fresh check it gracefully falls back to the archive snapshot until the workflow or a local run refreshes it.
-
-### Optional — run one check locally (Windows)
-
-Open PowerShell in this folder and run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\track-absolver.ps1
-```
-
-Then reload `index.html`. Example output from the verification run:
-
-```text
-  Absolver - Steam US price check  2026-12-18T00:28:29Z
-  ON SALE   -90%   $2.99   (regular $29.99)
-  Scheduled end : 2027-01-04T18:00:00Z (Steam promotion end)
-  Checks logged : 5
-  Updated       : ...\tracker-status.js
-                  ...\tracker-state.json
-```
-
-The script asks Steam's public `appdetails` endpoint (`appids=473690&cc=us&l=english`), compares the result with the previous state, and records:
-
-- **Sale started** when the previous check was at regular price and the new one is discounted (sets `saleSince` to that check's time).
-- **Sale ended** when a discount is no longer present.
-- **Discount changed** when the cut changes while a sale continues (e.g. −80% → −90%; `saleSince` is preserved).
-- A plain check record otherwise (each check is appended to `history`, last 14 kept; change events kept in `events`, last 20 kept).
-- **Known sale end:** if the tracked sale started at the archive Winter Sale start (`2026-12-17T19:54:13Z`), state carries `saleEnd: "2027-01-04T18:00:00Z"`. The page also shows this scheduled end in live mode; any later, different sale shows “Not yet announced” unless the tracker state supplies a `saleEnd`.
-
-If the network request fails, the script exits with code 1 and **does not overwrite** the last good state or status file.
-
-### Optional — check automatically every day on Windows
-
-Skip this if you use the GitHub Actions workflow; running both would make your local checkout and the cloud copy diverge.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\track-absolver.ps1 -Install
-```
-
-This registers a Windows scheduled task named **`AbsolverSaleTracker`** for your user account that runs the hidden quiet check every day at **09:00 local time** while you are signed in. Pick another time with `-At`:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\track-absolver.ps1 -Install -At 18:30
-```
-
-Remove it at any time (your state and status files are left alone):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\track-absolver.ps1 -Uninstall
-```
-
-Other options:
-
-- `-Quiet` suppresses console output (used by the scheduled task and the GitHub Actions workflow).
-- The task only reads the public US price and writes two files in this folder; the page is not modified.
-- After a scheduled check, refresh the open page to see the new result.
 
 ### What's in the live panel
 
@@ -183,7 +109,7 @@ When a fresh check exists, the Tracker section shows the current cut and price, 
 | `history` | Last 14 checks: `{ at, onSale, discountPercent, price, regular }` |
 | `events` | Last 20 changes: `{ at, type, message }` |
 
-The bundled state is seeded with the archive snapshot check (December 17, 2026 · 23:04 UTC). This copy also includes verification checks through December 18, 2026 · 00:28 UTC (check count 5), so the page opens in live mode right away; once the latest check is more than 48 hours old the page shows the archive snapshot until the tracker runs again.
+The committed state is seeded with the archive snapshot check and refreshed automatically by the included GitHub Actions workflow. The page opens in live mode whenever the latest check is under 48 hours old; once a check is older than that, the page shows the archive snapshot until the next run.
 
 ---
 
@@ -207,13 +133,13 @@ Tested on December 18, 2026 from the browser and then server-side. **None of the
 | SteamSpy `api.php` | Blocked (CORS) | `403` Cloudflare | Not usable |
 | SteamCharts app page | Blocked (CORS) | `200` HTML | Scraped server-side for monthly table |
 
-**Conclusion:** the page is self-contained static HTML. Live price checks run outside the browser (local PowerShell, or the included GitHub Actions workflow once hosted). If you have an ITAD API key, its official API can be used server-side, but not from browser JavaScript.
+**Conclusion:** the page is self-contained static HTML. Live price checks run outside the browser (local PowerShell, or the included GitHub Actions workflow). If you have an ITAD API key, its official API can be used server-side, but not from browser JavaScript.
 
 ---
 
 ## Hosting it publicly for free
 
-The folder is a plain static site (no server code, no database, no build step), so free static hosting works. All links are relative (`index.html` loads `tracker-status.js` from the same folder), so uploading the whole folder works as-is. **The public copy has not been deployed from this session** — there were no GitHub credentials or repository here — so the steps below are yours to run with your GitHub account.
+The folder is a plain static site (no server code, no database, no build step), so free static hosting works. All links are relative (`index.html` loads `tracker-status.js` from the same folder), so uploading the whole folder works as-is. The live site is at **https://charliedontcode.github.io/Absolver-Sales-Tracker/**; the steps below record how the free setup works and how to recreate it.
 
 ### What it costs: $0
 
@@ -282,7 +208,7 @@ These hosts do not read `.github/workflows`, so there is **no free daily cloud c
 ## Notes & disclaimer
 
 - The archive data is a fixed snapshot (December 17–18, 2026). New sales after the Winter Sale appear in the tracker's live status (powered by `tracker-status.js`) until the archive is rebuilt from an updated ITAD log; the builder script is not included in this distribution.
-- The tracker (local script or GitHub Actions workflow) updates only `tracker-status.js` / `tracker-state.json`; `index.html` itself is not rewritten. The included GitHub Actions workflow has been syntax-checked but has not run on GitHub from this session because the repository has not been pushed yet.
+- The tracker (local script or GitHub Actions workflow) updates only `tracker-status.js` / `tracker-state.json`; `index.html` itself is not rewritten. The included GitHub Actions workflow runs in the cloud on GitHub and commits refreshed status files automatically.
 - All player metrics are proxies from public concurrent-player and achievement data, not official sales or player-base disclosures. Rounded figures may differ slightly from raw values; percentages may not sum to 100%.
 - Absolver is © Sloclap, published by Devolver Digital. Steam, SteamDB, IsThereAnyDeal and SteamCharts are trademarks or services of their respective owners. This is an independent, unofficial archive and is not affiliated with or endorsed by any of them. Game names and artwork belong to their respective owners.
 
