@@ -1341,7 +1341,6 @@ ul,ol{margin:0;padding:0;list-style:none;}
     <nav class="nav-links" aria-label="Page sections">
       <a class="nav-link" href="#calendar">Calendar</a>
       <a class="nav-link" href="#ledger">Ledger</a>
-      <a class="nav-link" href="#tracker">Tracker</a>
       <a class="nav-link" href="#facts">Stats</a>
       <a class="nav-link" href="#sources">Credits</a>
     </nav>
@@ -1504,81 +1503,6 @@ ul,ol{margin:0;padding:0;list-style:none;}
       </div>
 
       <p class="ledger-foot">Start and end timestamps are UTC change points recorded in IsThereAnyDeal's Steam price log for App ID 473690 (US storefront, USD), except period #75: its start is ITAD-recorded and its end is Steam's announced January 4, 2027 promotion end, with the 18:00 UTC close from Valve's Winter Sale schedule (10:00 Pacific). “Length” counts exact 24-hour days; the calendar instead shades every UTC date a sale touched, including partial first and last days. The current Winter Sale (17.9 days) is not included in the 624.9-day completed total.</p>
-    </div>
-  </section>
-
-  <!-- ================= TRACKER ================= -->
-  <section class="section tracker-section" id="tracker">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Keep tracking</p>
-        <h2 class="section-title">Let this page tell you<br><em>when it's on sale again.</em></h2>
-        <p class="section-lead">This archive is a snapshot from Dec 17, 2026, with the Winter Sale end known from Steam. A small PowerShell tracker asks Steam's public price endpoint, updates the status card on this page, and keeps a dated history of every check — no API key and no third-party services. With GitHub Pages, the included GitHub Actions workflow checks every day for free — no local PowerShell or Windows task needed; the local steps below are optional.</p>
-      </div>
-
-      <div class="tracker-cloud">
-        <span class="tracker-cloud-badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.7 12.2h6.6a2.7 2.7 0 0 0 .5-5.35A4 4 0 0 0 4.3 5.6a3.3 3.3 0 0 0 .4 6.6Z"/></svg>Free cloud autopilot</span>
-        <p><strong>Put it on GitHub Pages and you never have to run anything.</strong> The included GitHub Actions workflow checks Steam every day at <strong>09:17 UTC</strong>, commits the fresh <code>tracker-status.js</code>, and this page updates its live card on the next visit. GitHub Pages and standard Actions minutes are <strong>free for public repositories</strong> — no card, no server and no API key.</p>
-      </div>
-
-      <div class="tracker-grid">
-        <div class="tracker-panel" id="trackerPanel">
-          <div class="tracker-top">
-            <span class="tracker-label">Tracker status</span>
-            <span class="tracker-pill" id="trackerPill"><span class="pill-dot" aria-hidden="true"></span><span id="trackerPillText">Archive mode</span></span>
-          </div>
-          <div class="tracker-body" id="trackerBody">
-            <p class="tracker-empty-title">No live checks yet.</p>
-            <p class="tracker-empty-text">The hero card above shows the archive snapshot. Run the tracker once, or let the GitHub Actions workflow check in the cloud, and this panel switches to live results from Steam.</p>
-            <div class="tracker-baseline"><span>Snapshot baseline</span><strong>−90% · $2.99</strong><small>checked Dec 17, 2026 · 23:04 UTC · ends Jan 4, 2027</small></div>
-          </div>
-        </div>
-
-        <div class="tracker-steps">
-          <div class="step">
-            <span class="step-num" aria-hidden="true">1</span>
-            <div class="step-body">
-              <h3 class="step-title">Publish on GitHub Pages — free</h3>
-              <p class="step-text">Push this folder (including the hidden <code>.github</code> folder) to a public GitHub repository, then in <strong>Settings → Pages</strong> choose <strong>Deploy from a branch → <code>main</code> / <code>(root)</code></strong>. In <strong>Settings → Actions → General → Workflow permissions</strong>, choose <strong>Read and write permissions</strong> so the workflow can commit its checks. Exact commands are in <code>README.md</code>.</p>
-              <p class="step-note">The site goes live at <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>. GitHub Pages is free for public repositories.</p>
-            </div>
-          </div>
-
-          <div class="step">
-            <span class="step-num" aria-hidden="true">2</span>
-            <div class="step-body">
-              <h3 class="step-title">Let the cloud check every day</h3>
-              <p class="step-text">Nothing needs to run on your computer. The included <code>.github/workflows/track-sale.yml</code> checks Steam every day at <strong>09:17 UTC</strong> — plus once when the workflow is first pushed and whenever you click <strong>Actions → Track Absolver Steam sale → Run workflow</strong>. Each run commits fresh <code>tracker-status.js</code> and <code>tracker-state.json</code> files, GitHub Pages redeploys, and the live card updates for every visitor even while your PC is off.</p>
-              <p class="step-note">A check is treated as live for 48 hours. If GitHub ever pauses a schedule after a long quiet period, run the workflow once from the Actions tab. Standard Actions minutes are <strong>free for public repositories</strong>.</p>
-            </div>
-          </div>
-
-          <div class="step step--optional">
-            <span class="step-num" aria-hidden="true">3</span>
-            <div class="step-body">
-              <h3 class="step-title">Optional — run one check on Windows <span class="step-optional">Skip if using GitHub</span></h3>
-              <p class="step-text">Only needed if you want to test locally or refresh a copy that is not hosted yet. Open PowerShell in the tracker folder and run the command below. The script asks Steam for Absolver's current US price, compares it with the previous check, then rewrites <code>tracker-status.js</code> and <code>tracker-state.json</code>.</p>
-              <div class="code-block"><code id="cmd1">powershell -ExecutionPolicy Bypass -File .\track-absolver.ps1</code><button class="copy-btn" type="button" data-copy="cmd1" aria-label="Copy the single-check command">Copy</button></div>
-              <p class="step-note">Works in Windows PowerShell 5.1 or PowerShell 7. It only talks to Steam's storefront API.</p>
-            </div>
-          </div>
-
-          <div class="step step--optional">
-            <span class="step-num" aria-hidden="true">4</span>
-            <div class="step-body">
-              <h3 class="step-title">Optional — Windows autopilot <span class="step-optional">Skip if using GitHub</span></h3>
-              <p class="step-text">Only for checking on this PC instead of in the cloud. Add a daily Windows task for the current user, at 09:00 by default. Pick another time with <code>-At</code> — for example <code>-At 18:30</code>. The task is only created when you run this command.</p>
-              <div class="code-block"><code id="cmd2">powershell -ExecutionPolicy Bypass -File .\track-absolver.ps1 -Install</code><button class="copy-btn" type="button" data-copy="cmd2" aria-label="Copy the install-task command">Copy</button></div>
-              <p class="step-note">Remove it whenever you like with <code>.\track-absolver.ps1 -Uninstall</code>. If you use GitHub Actions, uninstall the Windows task so the two don't both update your local files.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tracker-why">
-        <span><strong>Why a script instead of a live fetch in the page?</strong> Steam's storefront API sends no CORS headers, and SteamDB, SteamSpy, SteamCharts and ITAD's API are also blocked or key-only from the browser — a server-side or local script is the only free way to read them.</span>
-        <span>Archive snapshot: Dec 17, 2026 · 23:04 UTC · USD, US storefront</span>
-      </div>
     </div>
   </section>
 
@@ -1914,7 +1838,6 @@ ul,ol{margin:0;padding:0;list-style:none;}
         <a href="#top">Back to top</a>
         <a href="#calendar">Calendar</a>
         <a href="#ledger">Ledger</a>
-        <a href="#tracker">Tracker</a>
         <a href="#facts">Facts &amp; stats</a>
         <a href="#sources">Credits</a>
         <a href="https://store.steampowered.com/app/473690/" target="_blank" rel="noopener">Steam store ↗</a>
@@ -2768,7 +2691,7 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
   var navStatusText = $("#navStatusText");
   var backTop = $("#backTop");
   var navLinks = $$(".nav-link");
-  var sectionIds = ["calendar", "ledger", "tracker", "facts", "sources"];
+  var sectionIds = ["calendar", "ledger", "facts", "sources"];
   var sectionEls = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   var calendarSection = document.getElementById("calendar");
   var ticking = false;
@@ -2985,7 +2908,7 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
     var fresh = trackerFresh(t);
     var newerThanSnapshot = new Date(t.lastCheckedAt).getTime() > new Date(meta.checkedAt).getTime() + 1000;
     var live = fresh && newerThanSnapshot;
-    renderTrackerPanel(t, fresh, live);
+    if (document.getElementById("trackerBody")) { renderTrackerPanel(t, fresh, live); }
     if (live) { applyLiveHero(t); }
   }
 

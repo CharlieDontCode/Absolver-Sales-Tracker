@@ -12,7 +12,7 @@ A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `4
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The full dashboard: hero/live deal card, sale calendar, ledger, tracker, expandable facts & statistics module (overview, patterns, players & sales), sources & credits. Self-contained and works offline. |
+| `index.html` | The full dashboard: hero/live deal card, sale calendar, ledger, expandable facts & statistics module (overview, patterns, players & sales), sources & credits. Self-contained and works offline. |
 | `absolver-steam-sales.csv` | The full 75-period dataset as a spreadsheet-friendly CSV (UTF-8 with BOM). |
 | `track-absolver.ps1` | PowerShell tracker: checks Steam's live US price and updates the page's live status. Optional locally; run automatically in the cloud by the included workflow. |
 | `tracker-state.json` | Tracker state: last result, recent checks, change log and the known sale end. Seeded with the archive baseline. |
@@ -47,14 +47,13 @@ The 624.9-day “time on sale” figure, the 7-day median and 8.6-day mean cover
 1. **Hero & live deal card** — current price, discount, start and end; when `tracker-status.js` has fresh data newer than the snapshot it shows that live result instead, and switches to a “Regular price” card when the last check found no discount.
 2. **Calendar (2017–2027)** — **each year is collapsed by default and expands when its header is clicked/tapped** (real `<button>` with `aria-expanded` / `aria-controls`). Clicking a year chip or a year bar opens that year and scrolls to it. Choosing a depth filter (50%+, 75%+, 90%) opens only the years that have matching sales. Every shaded day opens a detail dialog with exact UTC times, duration, prices and notes.
 3. **Ledger** — all 75 periods in a chronological table grouped by starting year, with exact UTC start/end timestamps, duration, discount, price, tags and notes. The ongoing Winter Sale row shows its scheduled end and full 17.92-day run.
-4. **Tracker** — the live status panel, a “free cloud autopilot” explainer, and four steps: first publish on GitHub Pages and let the included Actions workflow check daily in the cloud for free; the two Windows-only local steps (run one check now, install a daily task) are clearly marked optional and can be skipped when using GitHub.
-5. **Facts & statistics (expandable module, before Sources & credits)** — collapsed by default behind one large `Show facts & statistics` button (`aria-expanded` / `aria-controls`). Its header previews five teaser figures; clicking expands it in place to reveal three blocks with their own “Jump to” links:
+4. **Facts & statistics (expandable module, before Sources & credits)** — collapsed by default behind one large `Show facts & statistics` button (`aria-expanded` / `aria-controls`). Its header previews five teaser figures; clicking expands it in place to reveal three blocks with their own “Jump to” links:
    - **The numbers (Overview)** — six headline price statistics and a method note.
    - **Patterns & insights** — December streak, longest gaps, weekday starts, the 90% era, the price ladder and a year-by-year days-on-sale chart.
    - **Players & sales** — four KPI cards, an interactive monthly concurrent-player chart (Since 2022 linear bars / All-time log line, with hover/tap tooltips and a 112-row data table), a yearly-average chart, sale-month vs quiet-month comparisons, an achievement retention funnel, and a “what these numbers can and can't tell us” card.
-6. **Sources & credits** — every data source linked, plus the results of the browser API feasibility check.
+5. **Sources & credits** — every data source linked, plus the results of the browser API feasibility check.
 
-Deep links work too: loading or clicking `#facts`, `#overview`, `#insights` or `#players` opens the facts module automatically and scrolls to the right place. `#calendar`, `#ledger`, `#tracker` and `#sources` are in the top navigation in page order. The module stays open while you use its charts; closing it also dismisses any pinned chart tooltip.
+Deep links work too: loading or clicking `#facts`, `#overview`, `#insights` or `#players` opens the facts module automatically and scrolls to the right place. `#calendar`, `#ledger`, `#facts` and `#sources` are in the top navigation in page order. The module stays open while you use its charts; closing it also dismisses any pinned chart tooltip.
 
 ### Calendar controls
 
@@ -62,7 +61,7 @@ Deep links work too: loading or clicking `#facts`, `#overview`, `#insights` or `
 - **Depth filters:** All / 50%+ / 75%+ / 90% dim non-matching days in the calendar, hide non-matching ledger rows, keep month counts and year summaries in sync, and auto-expand years with matches when you click a filter.
 - **Year chips / year bars:** open the target year and jump to it.
 - **Sale dialog:** exact start and end UTC timestamps, duration, discount, prices, tags and notes. Previous/Next buttons or ← / → keys move between periods; “Show in ledger” jumps to the matching table row.
-- **Download CSV / Print PDF:** saves the 75-row dataset or opens the print dialog. Printing temporarily clears any filter, expands every year, opens the facts module (so the printed archive includes the numbers and player analysis) and restores your previous view afterwards. Navigation, tracker and credits sections are hidden in print.
+- **Download CSV / Print PDF:** saves the 75-row dataset or opens the print dialog. Printing temporarily clears any filter, expands every year, opens the facts module (so the printed archive includes the numbers and player analysis) and restores your previous view afterwards. Navigation and credits sections are hidden in print.
 - **Accessibility:** real buttons with descriptive labels, native modal dialog, proper table headers, skip link, visible focus outlines, reduced-motion support and live announcements for filters and year toggles.
 
 ---
@@ -85,11 +84,11 @@ Deep links work too: loading or clicking `#facts`, `#overview`, `#insights` or `
 
 Browsers cannot call Steam's price API directly from a local file or static page (Steam sends no CORS header, and JSONP is not supported), so a small PowerShell script does the checking instead. **No API key, no third-party service and no administrator rights are required** — only PowerShell (Windows PowerShell 5.1+ locally, or PowerShell 7 on the GitHub Actions runner) and an internet connection.
 
-The page reads `tracker-status.js`. If that file contains a check less than 48 hours old **and** newer than the archive snapshot, the hero card, nav pill and Tracker section switch to live data. If it is old or missing, the page falls back to the baked-in archive snapshot. The tracker keeps the archive itself untouched.
+The page reads `tracker-status.js`. If that file contains a check less than 48 hours old **and** newer than the archive snapshot, the hero card and nav pill switch to live data. If it is old or missing, the page falls back to the baked-in archive snapshot. The tracker keeps the archive itself untouched.
 
-### What's in the live panel
+### How the live card behaves
 
-When a fresh check exists, the Tracker section shows the current cut and price, the start time of the running sale, the last check time, the checks-logged count, the six most recent checks and the latest change-log entries. When the sale ends and a fresh check reports regular price, the hero switches to “Regular price” while the archive below remains available; if the latest check is older than 48 hours, the page marks it stale and falls back to the snapshot.
+When a fresh check exists, the hero card shows the current cut and price, the start time of the running sale, the latest check time and which Steam storefront it came from. When the sale ends and a fresh check reports regular price, the hero switches to “Regular price” while the archive below remains available; if the latest check is older than 48 hours, the hero falls back to the snapshot.
 
 ### State files
 
