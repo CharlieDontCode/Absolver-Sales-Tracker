@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Absolver — Steam Sale Archive, Player Pulse &amp; Calendar | 2017–2027</title>
-<meta name="description" content="Every Absolver Steam sale from 2017 through Jan 4, 2027 on one calendar: 75 discount periods, exact UTC timestamps, prices, player-base trends, and a tracker to watch for the next sale.">
+<title>Absolver — Steam Sale Archive, 2027 Forecast &amp; Birthday Countdown | 2017–2027</title>
+<meta name="description" content="Every Absolver Steam sale from 2017 through Jan 4, 2027 on one calendar — 75 discount periods, exact UTC timestamps, prices, player-base trends, an annual birthday countdown, and a toggleable 2027 sale forecast.">
 <meta name="theme-color" content="#0c0d11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d11'/%3E%3Cpath d='M16 5 27 16 16 27 5 16Z' fill='none' stroke='%23e9cc93' stroke-width='1.7'/%3E%3Cpath d='M16 10 22 16 16 22 10 16Z' fill='%23e9cc93'/%3E%3C/svg%3E">
 <style>/*
@@ -439,6 +439,56 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .ybar-year{font-family:var(--font-mono);font-weight:500;font-size:.64rem;color:var(--muted);}
 .ybar:focus-visible{outline-offset:-1px;}
 
+/* ---------- Birthday countdown band ---------- */
+.birthday-band{
+  position:relative;isolation:isolate;overflow:hidden;
+  --focus:var(--gold-light);
+  color:#fbf3e4;
+  background:
+    radial-gradient(85% 120% at 92% -8%,rgba(233,204,147,.2) 0%,transparent 54%),
+    radial-gradient(70% 110% at 2% 104%,rgba(168,52,40,.28) 0%,transparent 58%),
+    linear-gradient(132deg,#21101c 0%,#361427 36%,#1c1119 72%,#121014 100%);
+  border-bottom:1px solid rgba(233,204,147,.32);
+  padding:clamp(34px,4.6vw,58px) 0;
+}
+.birthday-band::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='240' viewBox='0 0 420 240'%3E%3Cg fill='none'%3E%3Ccircle cx='26' cy='32' r='2.2' fill='%23e9cc93'/%3E%3Crect x='92' y='18' width='6' height='3' rx='1' fill='%23c44831' transform='rotate(24 95 19)'/%3E%3Cpath d='M158 28l5 4-6 3z' fill='%23e9cc93'/%3E%3Ccircle cx='222' cy='22' r='1.7' fill='%23f3d28f'/%3E%3Crect x='286' y='42' width='5' height='5' rx='1' fill='%23e78452' transform='rotate(-18 288 44)'/%3E%3Ccircle cx='364' cy='28' r='2.4' fill='%23e9cc93'/%3E%3Cpath d='M404 76l4 6-7 1z' fill='%23c44831'/%3E%3Ccircle cx='52' cy='112' r='1.6' fill='%23f3d28f'/%3E%3Crect x='126' y='96' width='6' height='3' rx='1' fill='%23e9cc93' transform='rotate(-32 129 97)'/%3E%3Cpath d='M204 122l5 3-4 4z' fill='%23e78452'/%3E%3Ccircle cx='268' cy='102' r='2' fill='%23c44831'/%3E%3Crect x='332' y='126' width='4' height='6' rx='1' fill='%23e9cc93' transform='rotate(28 334 129)'/%3E%3Cpath d='M392 106l5 4-6 3z' fill='%23f3d28f'/%3E%3Ccircle cx='18' cy='192' r='2.3' fill='%23e78452'/%3E%3Crect x='84' y='178' width='6' height='3' rx='1' fill='%23c44831' transform='rotate(18 87 179)'/%3E%3Ccircle cx='164' cy='204' r='1.7' fill='%23e9cc93'/%3E%3Cpath d='M238 182l5 4-6 3z' fill='%23e9cc93'/%3E%3Ccircle cx='304' cy='196' r='2.1' fill='%23f3d28f'/%3E%3Crect x='376' y='186' width='5' height='5' rx='1' fill='%23c44831' transform='rotate(35 378 188)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:420px 240px;background-repeat:repeat;
+}
+.bday-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(26px,4vw,60px);align-items:center;}
+.bday-copy{min-width:0;}
+.bday-eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-weight:500;font-size:.67rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);}
+.bday-mini-hat{display:inline-flex;flex:none;width:21px;height:21px;transform:rotate(-8deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+.bday-mini-hat svg{width:100%;height:100%;}
+.bday-title{margin-top:14px;font-family:var(--font-display);font-weight:600;font-size:clamp(2.25rem,4.4vw,3.75rem);line-height:1.02;letter-spacing:-.028em;color:#fff8ec;text-wrap:balance;}
+.bday-title em{font-style:italic;color:var(--gold-light);}
+.bday-ord{font-weight:700;color:var(--gold-light);}
+.bday-sub{margin-top:14px;max-width:57ch;font-size:.94rem;line-height:1.7;color:rgba(251,243,228,.78);}
+.bday-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
+.bday-facts span{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid rgba(233,204,147,.24);background:rgba(255,250,240,.055);font-size:.69rem;font-weight:700;letter-spacing:.01em;color:rgba(251,243,228,.82);}
+.bday-facts strong{color:var(--gold-light);font-weight:800;}
+.bday-jump{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:0 0 3px;border:0;border-bottom:1px solid rgba(233,204,147,.5);background:none;font-size:.78rem;font-weight:800;color:var(--gold-light);transition:color .18s,border-color .18s;}
+.bday-jump svg{width:13px;height:13px;transition:transform .18s ease;}
+.bday-jump:hover{color:#fff8ec;border-color:#fff8ec;}
+.bday-jump:hover svg{transform:translateY(2px);}
+.bday-jump:focus-visible{outline-offset:4px;border-radius:4px;}
+.bday-clock-card{position:relative;overflow:hidden;min-width:0;padding:20px 20px 17px;border-radius:22px;border:1px solid rgba(233,204,147,.36);background:linear-gradient(160deg,rgba(255,250,240,.115),rgba(255,250,240,.045));box-shadow:0 32px 74px -30px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
+.bday-clock-card::before{content:"";position:absolute;right:-34px;top:-44px;width:168px;height:168px;border-radius:50%;background:radial-gradient(circle,rgba(233,204,147,.28),transparent 68%);pointer-events:none;}
+.bday-clock-head{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 14px;margin-bottom:13px;}
+.bday-clock-label{font-family:var(--font-mono);font-weight:500;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light);}
+.bday-clock-date{font-family:var(--font-mono);font-weight:500;font-size:.62rem;letter-spacing:.02em;color:rgba(251,243,228,.65);}
+.bday-clock{position:relative;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:8px;}
+.bday-unit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:14px 4px 11px;border-radius:14px;border:1px solid rgba(233,204,147,.18);background:rgba(255,248,236,.06);}
+.bday-unit--days{background:linear-gradient(165deg,rgba(233,204,147,.25),rgba(233,204,147,.08));border-color:rgba(233,204,147,.48);}
+.bday-num{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(2.25rem,4.4vw,4.3rem);line-height:.86;letter-spacing:-.035em;color:#fbe7bd;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.bday-unit--days .bday-num{color:#fff3d6;}
+.bday-unit-label{font-family:var(--font-mono);font-weight:500;font-size:.55rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(251,243,228,.62);}
+.bday-status{position:relative;margin-top:12px;font-size:.72rem;line-height:1.55;color:rgba(251,243,228,.62);}
+.birthday-band.is-celebrating .bday-clock-card{border-color:rgba(233,204,147,.78);box-shadow:0 0 0 1px rgba(233,204,147,.28),0 32px 74px -30px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.16);}
+.birthday-band.is-celebrating .bday-unit{border-color:rgba(233,204,147,.42);}
+.birthday-band.is-celebrating .bday-num{color:#fff6de;}
+
 /* ---------- Calendar ---------- */
 .calendar-section{
   background:linear-gradient(180deg,#eee7da 0%,#e9e1d2 100%);
@@ -481,6 +531,18 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .swatch-now{--tier-bg:#5a1f46;box-shadow:0 0 0 1.5px #eee7da,0 0 0 3px #5a1f46;}
 .swatch-today{background-color:transparent;background-image:none;border:1px solid var(--line);box-shadow:none;}
 .swatch-today::after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--ink-3);}
+.swatch-hat{width:18px;height:18px;background:transparent;box-shadow:none;overflow:visible;}
+.swatch-hat svg{width:18px;height:18px;transform:rotate(-6deg);filter:drop-shadow(0 1px 1px rgba(22,21,19,.25));}
+.swatch-forecast{background-color:#fbf4e4;background-image:repeating-linear-gradient(135deg,rgba(122,85,25,.24) 0 2px,transparent 2px 4px);border:1.5px dashed #8a5a12;box-shadow:none;}
+.legend-forecast-item[hidden]{display:none;}
+.tool-btn.forecast-toggle{gap:8px;}
+.ft-switch{position:relative;flex:none;width:28px;height:16px;border-radius:999px;background:#cfc4b2;box-shadow:inset 0 0 0 1px rgba(22,21,19,.12);transition:background .18s ease;}
+.ft-switch::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fffdf8;box-shadow:0 1px 3px rgba(22,21,19,.35);transition:transform .18s ease;}
+.forecast-toggle strong{font-weight:800;}
+.forecast-toggle[aria-pressed="true"]{background:#fbf1d9;border-color:#b78a45;color:#4b2c16;}
+.forecast-toggle[aria-pressed="true"] .ft-switch{background:#8a5a1f;}
+.forecast-toggle[aria-pressed="true"] .ft-switch::after{transform:translateX(12px);}
+.forecast-toggle[aria-pressed="true"] strong{color:#5b3410;}
 
 .year-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:2px -2px 18px;scrollbar-width:thin;scrollbar-color:#c9beab transparent;}
 .year-chip{
@@ -515,6 +577,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .year-summary{grid-area:summary;justify-self:end;font-size:.83rem;line-height:1.5;color:var(--muted);text-align:right;transition:opacity .2s;min-width:0;}
 .year-summary strong{color:var(--ink);font-weight:800;}
 .year-summary .ys-cut{color:var(--red);font-weight:800;}
+.year-summary .ys-fc{color:#7a5416;font-weight:800;}
 .year-summary .ys-sep{display:inline-block;margin:0 5px;color:#a99e8d;}
 .year-chevron{
   grid-area:chev;flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;
@@ -541,6 +604,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .month-head h4{font-family:var(--font-mono);font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);}
 .month-count{font-family:var(--font-mono);font-weight:500;font-size:.58rem;letter-spacing:.03em;color:var(--red);white-space:nowrap;}
 .month-count.is-zero{color:#a89e8f;}
+.month-count.is-forecast-count,.month-count.is-mixed-count{color:#7c5514;}
 .weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:3px;}
 .weekdays span{text-align:center;font-family:var(--font-mono);font-weight:500;font-size:.54rem;letter-spacing:.04em;color:#a39888;text-transform:uppercase;}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;}
@@ -567,12 +631,76 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .day.is-sale.is-today{color:var(--tier-ink);}
 .day.is-today::after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.95;}
 
+/* Birthday hats & 2027 forecast day cells */
+.fc-postwinter{--fc:#445a7a;}
+.fc-seasonal{--fc:#8a5a12;}
+.fc-publisher{--fc:#1f6558;}
+.fc-anniversary{--fc:#9b2e47;}
+.day.is-birthday{overflow:visible;z-index:2;}
+.day.is-birthday .bday-hat{position:absolute;top:-6px;right:-5px;width:15px;height:15px;pointer-events:none;z-index:3;transform:rotate(8deg);filter:drop-shadow(0 1px 1px rgba(22,21,19,.45));}
+.day.is-birthday .bday-hat svg{width:100%;height:100%;display:block;}
+.day.is-birthday-10 .bday-hat{width:20px;height:20px;top:-9px;right:-7px;filter:drop-shadow(0 1px 2px rgba(22,21,19,.5));}
+.day .bday-ten{display:none;}
+.day.is-birthday-10 .bday-ten{position:absolute;left:-6px;bottom:-6px;z-index:4;display:inline-flex;align-items:center;justify-content:center;height:15px;min-width:18px;padding:0 4px;border-radius:999px;background:linear-gradient(160deg,#f8dc9f,#e7bf70);color:#3a192a;border:1px solid #5a1f46;font-family:var(--font-mono);font-weight:700;font-size:.5rem;line-height:1;letter-spacing:-.02em;box-shadow:0 2px 5px rgba(22,21,19,.38);pointer-events:none;}
+.day.is-birthday:not(.is-sale):not(.is-forecast){background:radial-gradient(circle at 50% 58%,rgba(233,204,147,.42),rgba(233,204,147,.12) 72%);border:1px dashed rgba(148,98,34,.55);color:var(--ink);font-weight:800;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;}
+.day.is-birthday:not(.is-sale):not(.is-forecast):hover{transform:translateY(-1.5px);box-shadow:0 6px 12px -5px rgba(22,21,19,.4);z-index:3;}
+.day.is-birthday:not(.is-sale):not(.is-forecast):focus-visible{outline-offset:2px;z-index:4;}
+.day.is-birthday-10:not(.is-sale):not(.is-forecast){background:linear-gradient(160deg,#fbf1d7,#f2dbab);border:1px solid #9b6a24;box-shadow:0 0 0 2px rgba(233,204,147,.62);color:#3b1b2c;font-weight:900;}
+.day.is-forecast{background-color:#fbf4e4;background-image:repeating-linear-gradient(135deg,rgba(122,85,25,.13) 0 2px,transparent 2px 5px);color:#33230f;border:1.5px dashed var(--fc);font-weight:800;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;z-index:1;}
+.day.is-forecast:hover{transform:translateY(-1.5px);box-shadow:0 7px 14px -5px rgba(22,21,19,.48);background-color:#fff9ed;z-index:3;}
+.day.is-forecast:focus-visible{outline-offset:2px;z-index:4;}
+.day.is-forecast.is-birthday-10{background-color:#fbf0d6;background-image:repeating-linear-gradient(135deg,rgba(155,46,71,.13) 0 2px,transparent 2px 5px);border-color:#9b6a24;box-shadow:0 0 0 2px rgba(233,204,147,.7);color:#3b1b2c;}
+.day.is-forecast.is-birthday-10:hover{box-shadow:0 0 0 2px rgba(233,204,147,.8),0 7px 14px -5px rgba(22,21,19,.48);}
+
 .cal-footnote{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:22px;padding-top:15px;border-top:1px solid rgba(22,21,19,.15);
   font-size:.77rem;line-height:1.6;color:var(--muted);
 }
 .cal-footnote span{display:inline-flex;align-items:center;gap:7px;}
 .cal-footnote svg{width:14px;height:14px;flex:none;color:var(--red);}
+
+/* 2027 forecast panel & in-calendar note */
+.forecast-panel{margin:0 0 18px;padding:20px 20px 15px;border-radius:18px;border:1px solid #d7c29b;background:linear-gradient(160deg,#fcf7eb 0%,#f5ecd8 100%);box-shadow:0 18px 42px -32px rgba(22,21,19,.5);}
+.forecast-panel[hidden]{display:none;}
+.forecast-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px;}
+.forecast-head-copy{min-width:0;flex:1 1 420px;}
+.forecast-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--font-mono);font-weight:500;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:#6d5430;}
+.forecast-pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:#5a1f46;color:#fff6e6;font-weight:500;letter-spacing:.12em;}
+.forecast-title{margin-top:8px;font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,2.5vw,2.05rem);line-height:1.08;letter-spacing:-.022em;color:var(--ink);}
+.forecast-lead{margin-top:8px;max-width:82ch;font-size:.84rem;line-height:1.65;color:var(--muted);}
+.forecast-lead strong{color:var(--ink-3);font-weight:800;}
+.forecast-summary{display:flex;align-items:center;gap:18px;flex:none;}
+.forecast-total{display:flex;flex-direction:column;gap:4px;font-family:var(--font-display);font-weight:600;font-size:2rem;line-height:.9;letter-spacing:-.025em;color:#6a4213;white-space:nowrap;}
+.forecast-total small{font-family:var(--font-mono);font-weight:500;font-size:.53rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.forecast-total--alt{color:#5a1f46;}
+.forecast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:10px;}
+.forecast-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:12px 13px 11px;border-radius:14px;border:1px solid #d9cdb9;border-left:4px solid var(--fc);background:rgba(255,253,248,.86);text-align:left;box-shadow:0 1px 0 rgba(255,255,255,.7) inset;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;}
+.forecast-card:hover{background:#fffdf8;transform:translateY(-2px);box-shadow:0 14px 26px -18px rgba(22,21,19,.45);}
+.forecast-card:focus-visible{outline-offset:2px;}
+.fc-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;}
+.fc-kind{font-family:var(--font-mono);font-weight:600;font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fc);}
+.fc-conf{flex:none;display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#f1e6cf;border:1px solid #d9c7a4;font-family:var(--font-mono);font-weight:500;font-size:.52rem;line-height:1.15;letter-spacing:.03em;color:#4a3a24;white-space:nowrap;}
+.fc-conf--high{background:#e3efe7;border-color:#b7d2c2;color:#1f4d3b;}
+.fc-conf--medium-high{background:#e8efe0;border-color:#c3d3b4;color:#355026;}
+.fc-conf--medium{background:#f5ecd4;border-color:#d9c7a4;color:#5b4218;}
+.fc-conf--low-medium{background:#f4e8d9;border-color:#d8c1a5;color:#654326;}
+.fc-conf--speculative{background:#f5e5ea;border-color:#d8b8c2;color:#7a2a3c;}
+.fc-card-title{font-family:var(--font-display);font-weight:600;font-size:1.13rem;line-height:1.1;letter-spacing:-.012em;color:var(--ink);}
+.fc-card-dates{font-family:var(--font-mono);font-weight:500;font-size:.62rem;line-height:1.45;color:#6b4515;letter-spacing:.005em;}
+.fc-card-blurb{font-size:.74rem;line-height:1.5;color:var(--muted);}
+.fc-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:8px;border-top:1px dashed rgba(22,21,19,.14);}
+.fc-price{font-size:.73rem;font-weight:800;color:var(--plum);white-space:nowrap;}
+.fc-price small{font-family:var(--font-mono);font-weight:500;font-size:.58rem;color:var(--muted);margin-left:4px;}
+.fc-more{display:inline-flex;align-items:center;gap:2px;font-family:var(--font-mono);font-weight:500;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:#5b3c16;white-space:nowrap;}
+.fc-more svg{width:10px;height:10px;}
+.forecast-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:12px;padding-top:10px;border-top:1px dashed #d7c29b;font-size:.69rem;line-height:1.55;color:var(--muted);}
+.forecast-foot strong{color:var(--ink-3);font-weight:800;}
+.year-fc-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 13px;padding:10px 13px;border-radius:12px;border:1px dashed #c8aa73;background:rgba(251,244,228,.8);font-size:.77rem;line-height:1.55;color:#5e5140;}
+.year-fc-note[hidden]{display:none;}
+.yfn-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:#f0e2c4;color:#5c3a12;font-family:var(--font-mono);font-weight:600;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;}
+.yfn-badge .swatch{width:11px;height:11px;border-radius:3px;}
+.yfn-text{flex:1 1 300px;min-width:0;}
+.yfn-text strong{color:var(--ink);font-weight:800;}
 
 /* tier palette (shared by cells, chips, swatches, bars) */
 .tier-10{--tier-bg:var(--tier-10);--tier-ink:var(--tier-10-ink);--tier-pattern:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 2px,transparent 2px 5px);}
@@ -649,6 +777,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .tag--short{background:#f4e6df;color:#7a3d28;}
 .tag--free{background:#e7efe2;color:#3f5a30;}
 .tag--newyear{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);}
+.tag--birthday{background:#fbeed2;color:#5c3a12;box-shadow:inset 0 0 0 1px #e0c48d;}
 .note-text{display:block;font-size:.79rem;line-height:1.5;color:var(--muted);}
 .note-empty{color:#b1a696;}
 .inspect-btn{
@@ -937,12 +1066,15 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .credit-role{font-family:var(--font-body);font-weight:700;font-size:.68rem;letter-spacing:.01em;color:var(--muted);}
 .credit-card p{margin-top:10px;font-size:.82rem;line-height:1.65;color:var(--muted);}
 .credit-card p code{font-family:var(--font-mono);font-size:.88em;background:rgba(22,21,19,.06);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere;}
+.credit-card p a{color:var(--ink-3);font-weight:700;text-underline-offset:2px;text-decoration-color:var(--gold);}
+.credit-card p a:hover{color:var(--red);}
 .credit-card > a{
   margin-top:auto;padding-top:14px;font-family:var(--font-mono);font-weight:500;font-size:.64rem;letter-spacing:.02em;
   color:var(--ink-3);text-decoration:none;overflow-wrap:anywhere;transition:color .18s;
 }
 .credit-card > a:hover{color:var(--red);}
-.credit-card--note{background:#23211d;border-color:rgba(255,255,255,.08);color:rgba(244,238,227,.72);}
+.credit-card--note{grid-column:1 / -1;background:#23211d;border-color:rgba(255,255,255,.08);color:rgba(244,238,227,.72);}
+.credit-card--note .credit-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 30px;max-width:1180px;}
 .credit-card--note h3{color:#fbf6ec;}
 .credit-card--note .credit-tag{color:var(--gold-light);}
 .credit-card--note p{color:rgba(244,238,227,.66);}
@@ -1060,6 +1192,34 @@ ul,ol{margin:0;padding:0;list-style:none;}
 .dialog-nav button:hover:not(:disabled){background:#fff;border-color:#bfb29c;color:var(--ink);}
 .dialog-nav button:disabled{opacity:.35;}
 .dialog-count{font-family:var(--font-mono);font-weight:500;font-size:.63rem;letter-spacing:.08em;color:var(--muted);white-space:nowrap;}
+.dialog-nav[hidden]{display:none;}
+.dialog-link--btn{font-family:inherit;cursor:pointer;background:transparent;line-height:1.35;}
+.dialog-link--btn:hover{background:#fff;border-color:#bfb29c;}
+
+/* Forecast & birthday info dialog */
+.dialog-cut--fc{min-width:118px;background-color:#fbf4e4;background-image:repeating-linear-gradient(135deg,rgba(122,85,25,.16) 0 3px,transparent 3px 7px);color:#33230f;border:2px dashed var(--fc);box-shadow:none;font-size:2rem;}
+.dialog-cut--fc small{display:block;margin-top:7px;font-family:var(--font-mono);font-weight:600;font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:#6b4515;line-height:1;}
+.fc-dialog-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;}
+.fc-dialog-tags .fc-conf{font-size:.56rem;padding:4px 8px;}
+.fc-dialog-status{display:flex;align-items:center;gap:8px;margin-top:17px;padding:8px 12px;border-radius:10px;background:#f5efe4;border:1px solid var(--line-soft);font-family:var(--font-mono);font-weight:500;font-size:.62rem;letter-spacing:.04em;color:var(--ink-3);}
+.fc-status-dot{width:8px;height:8px;border-radius:50%;background:var(--fc);flex:none;box-shadow:0 0 0 3px rgba(22,21,19,.06);}
+.fc-status-dot--postwinter{background:#445a7a;}
+.fc-status-dot--seasonal{background:#8a5a12;}
+.fc-status-dot--publisher{background:#1f6558;}
+.fc-status-dot--anniversary{background:#9b2e47;}
+.fc-dialog-body{margin-top:15px;font-size:.9rem;line-height:1.72;color:var(--ink-3);}
+.dialog-grid--forecast{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);}
+.fc-evidence{margin-top:19px;padding:14px 16px 13px;border-radius:13px;background:#f5efe4;border:1px solid var(--line-soft);}
+.fc-evidence h3{font-family:var(--font-mono);font-weight:500;font-size:.61rem;letter-spacing:.13em;text-transform:uppercase;color:var(--red);}
+.fc-evidence ul{display:flex;flex-direction:column;gap:7px;margin-top:9px;}
+.fc-evidence li{position:relative;padding-left:15px;font-size:.81rem;line-height:1.58;color:var(--muted);}
+.fc-evidence li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+.dialog-note--forecast{background:#f6efdf;border-left-color:#8a5a12;}
+.dialog-cut--bday{background:linear-gradient(160deg,#f5d798 0%,#e7b86a 100%);color:#3a192a;box-shadow:inset 0 0 0 1px rgba(90,31,70,.25);}
+.dialog-cut--bday small{display:block;margin-top:7px;font-family:var(--font-mono);font-weight:600;font-size:.54rem;letter-spacing:.13em;text-transform:uppercase;color:#5a1f46;line-height:1;}
+.bday-dialog-strip{display:flex;align-items:center;gap:10px;margin-top:16px;padding:9px 12px;border-radius:11px;border:1px dashed #d3b47a;background:#fbf4e4;font-size:.78rem;font-weight:700;line-height:1.5;color:#5c3a12;}
+.bday-dialog-hat{flex:none;display:inline-flex;width:24px;height:24px;transform:rotate(-6deg);}
+.bday-dialog-hat svg{width:100%;height:100%;}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1120px){
@@ -1074,6 +1234,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
   .player-grid,.player-grid--lower{grid-template-columns:1fr;}
   .caveats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .credits-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .forecast-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
 }
 @media (max-width:980px){
   .nav-links{display:none;}
@@ -1085,6 +1246,9 @@ ul,ol{margin:0;padding:0;list-style:none;}
   }
   .hero-inner{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:302px;padding-bottom:34px;}
   .hero-copy{max-width:640px;}
+  .bday-inner{grid-template-columns:minmax(0,1fr);gap:24px;}
+  .bday-copy{max-width:700px;}
+  .bday-title{font-size:clamp(2.35rem,6vw,3.2rem);}
   .deal-card{justify-self:start;max-width:470px;}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .viz-grid{grid-template-columns:1fr;}
@@ -1118,6 +1282,18 @@ ul,ol{margin:0;padding:0;list-style:none;}
   .cal-toolbar{padding:12px;align-items:flex-start;}
   .toolbar-actions{width:100%;}
   .segmented{width:100%;justify-content:space-between;}
+  .birthday-band{padding:32px 0 34px;}
+  .bday-title{font-size:clamp(2.1rem,8vw,2.8rem);}
+  .bday-clock-card{padding:16px 14px 14px;border-radius:18px;}
+  .bday-unit{padding:11px 3px 9px;border-radius:11px;}
+  .forecast-panel{padding:16px 14px 13px;}
+  .forecast-head{gap:10px 16px;margin-bottom:11px;}
+  .forecast-summary{width:100%;justify-content:flex-start;gap:22px;}
+  .forecast-total{font-size:1.65rem;}
+  .forecast-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(228px,78%);overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:thin;}
+  .forecast-card{scroll-snap-align:start;}
+  .forecast-foot{font-size:.67rem;}
+  .credit-card--note .credit-list{grid-template-columns:1fr;gap:9px;}
   .filter-btn{flex:1;justify-content:center;padding-inline:8px;}
   .facts-toggle{grid-template-columns:1fr;gap:18px;padding:22px 18px 20px;}
   .facts-toggle-side{flex-direction:row;justify-content:space-between;width:100%;}
@@ -1157,6 +1333,24 @@ ul,ol{margin:0;padding:0;list-style:none;}
   .dialog-save{margin-left:0;}
 }
 @media (max-width:560px){
+  .birthday-band{padding:28px 0 30px;}
+  .bday-title{font-size:clamp(1.95rem,8.6vw,2.55rem);}
+  .bday-sub{font-size:.89rem;}
+  .bday-facts span{font-size:.64rem;padding:5px 9px;}
+  .bday-jump{font-size:.74rem;}
+  .bday-clock-card{padding:15px 12px 13px;}
+  .bday-clock-head{flex-direction:column;align-items:flex-start;gap:2px;}
+  .bday-clock{gap:5px;}
+  .bday-unit{padding:10px 2px 8px;border-radius:10px;}
+  .bday-num{font-size:clamp(1.95rem,9.6vw,2.7rem);}
+  .bday-unit-label{font-size:.5rem;letter-spacing:.08em;}
+  .bday-status{font-size:.68rem;}
+  .forecast-toggle{flex:1 1 100%;justify-content:center;}
+  .forecast-title{font-size:1.48rem;}
+  .forecast-lead{font-size:.8rem;}
+  .forecast-grid{grid-auto-columns:minmax(220px,86%);}
+  .forecast-card{padding:12px 12px 11px;}
+  .fc-card-title{font-size:1.08rem;}
   .months-grid{grid-template-columns:1fr;}
   .month{padding:14px 15px 15px;}
   .day{font-size:.82rem;border-radius:7px;}
@@ -1207,6 +1401,10 @@ ul,ol{margin:0;padding:0;list-style:none;}
   .cal-tip{display:none;}
 }
 @media (max-width:380px){
+  .bday-num{font-size:1.9rem;}
+  .bday-unit-label{font-size:.46rem;letter-spacing:.05em;}
+  .bday-unit{padding:9px 1px 7px;}
+  .bday-facts span{font-size:.6rem;padding:4px 8px;}
   .hero-actions .btn{width:100%;}
   .facts-toggle-side{gap:8px;}
   .facts-chevron{width:32px;height:32px;}
@@ -1231,7 +1429,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
   @page{margin:13mm;}
   html{scroll-behavior:auto;}
   body{background:#fff !important;color:#000;font-size:10pt;}
-  .site-nav,.hero-actions,.hero-meta,.cal-toolbar,.year-nav,.backtop,.sale-dialog,.cal-tip,.tracker-section,.credits-section,.site-footer,.ledger-toolbar,.table-hint,.copy-btn,.skip-link{display:none !important;}
+  .site-nav,.hero-actions,.hero-meta,.cal-toolbar,.year-nav,.backtop,.sale-dialog,.cal-tip,.tracker-section,.credits-section,.site-footer,.ledger-toolbar,.table-hint,.copy-btn,.skip-link,.birthday-band{display:none !important;}
   .container{width:100% !important;max-width:none !important;}
   .hero{padding:0 !important;background:#fff !important;color:#000 !important;min-height:0;overflow:visible;}
   .hero-art,.hero-shade,.deal-card{display:none !important;}
@@ -1290,6 +1488,18 @@ ul,ol{margin:0;padding:0;list-style:none;}
   .yr-track,.ach-track,.sc-track{box-shadow:inset 0 0 0 1px #bbb;}
   .yr-fill,.ach-fill,.sc-fill{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
   .calendar-section{background:#fff !important;border:0 !important;}
+  .forecast-panel{box-shadow:none !important;border:1px solid #bbb !important;background:#fff !important;padding:10px 12px !important;margin-bottom:10px !important;break-inside:avoid;}
+  .forecast-panel[hidden]{display:none !important;}
+  .forecast-head{margin-bottom:8px !important;}
+  .forecast-title{font-size:14pt !important;margin-top:5px !important;}
+  .forecast-lead{font-size:8pt !important;}
+  .forecast-summary{display:none !important;}
+  .forecast-grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-auto-flow:row !important;overflow:visible !important;gap:6px !important;padding:0 !important;margin:0 !important;}
+  .forecast-card{padding:7px 8px !important;box-shadow:none !important;background:#fff !important;break-inside:avoid;gap:3px !important;}
+  .fc-card-title{font-size:10pt !important;}
+  .fc-card-blurb,.fc-card-dates,.fc-price,.fc-more,.fc-kind,.fc-conf{font-size:6.5pt !important;}
+  .forecast-foot{font-size:7pt !important;margin-top:7px !important;padding-top:6px !important;}
+  .year-fc-note{font-size:7.5pt !important;padding:6px 8px !important;margin-bottom:7px !important;}
   .legend{margin:8px 0 6px;gap:4px 10px;}
   .legend-item{font-size:8pt;}
   .year-block{margin-top:16px !important;break-before:auto;}
@@ -1306,7 +1516,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
   .month-count{font-size:6pt;}
   .day{font-size:6.8pt;border-radius:3px;}
   .weekdays span{font-size:5.4pt;}
-  .day.is-sale,.depth-chip,.ybar-fill,.swatch{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  .day.is-sale,.day.is-forecast,.day.is-birthday,.bday-ten,.depth-chip,.ybar-fill,.swatch{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
   .day.is-today::after{display:none;}
   .day.is-sale.is-ongoing{animation:none;outline-width:1px;outline-offset:1px;}
   .cal-footnote{font-size:8pt;margin-top:8px;padding-top:6px;}
@@ -1427,13 +1637,45 @@ ul,ol{margin:0;padding:0;list-style:none;}
     </div>
   </section>
 
+  <!-- ================= BIRTHDAY COUNTDOWN ================= -->
+  <section class="birthday-band" id="birthday" aria-labelledby="bdayHeading">
+    <div class="container bday-inner">
+      <div class="bday-copy">
+        <p class="bday-eyebrow"><span class="bday-mini-hat" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10.1 2.1 4.6 15.2h11L10.1 2.1Z" fill="#f3d28f" stroke="#5a1f46" stroke-width="1.2" stroke-linejoin="round"/><path d="m8.1 7.4 4.1 1.7M6.7 10.8l5.6 2.3" stroke="#a83428" stroke-width="1.5" stroke-linecap="round"/><rect x="3.7" y="14.8" width="12.8" height="2.4" rx="1.2" fill="#e9cc93" stroke="#5a1f46" stroke-width="1"/><circle cx="10.1" cy="2.1" r="1.7" fill="#e78452" stroke="#5a1f46" stroke-width=".9"/></svg></span> Absolver's birthday · every August 29</p>
+        <h2 class="bday-title" id="bdayHeading">Absolver turns <span class="bday-ord" id="bdayOrd">10</span> on <em id="bdayHeadingDate">Aug 29, 2027</em></h2>
+        <p class="bday-sub">Absolver launched on August 29, 2017, and its birthday comes around every August 29. This clock counts down to midnight UTC on the big day — then rolls over to the next year's party, automatically.</p>
+        <div class="bday-facts" aria-label="Birthday facts">
+          <span id="bdayFactAnniv"><strong>10th anniversary</strong> · Aug 29, 2027</span>
+          <span>Release day: Aug 29, 2017</span>
+          <span>Rolls over every year</span>
+        </div>
+        <button class="bday-jump" id="bdayJump" type="button">Find the birthday hat in the calendar
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.8 9.3 8 13.5l4.2-4.2"/></svg>
+        </button>
+      </div>
+      <div class="bday-clock-card">
+        <div class="bday-clock-head">
+          <span class="bday-clock-label">Countdown to Aug 29</span>
+          <span class="bday-clock-date" id="bdayTargetLabel">Aug 29, 2027 · 00:00 UTC</span>
+        </div>
+        <div class="bday-clock" id="bdayClock" role="timer" aria-live="off" aria-label="Time remaining until Absolver's 10th birthday on August 29, 2027">
+          <div class="bday-unit bday-unit--days"><span class="bday-num" id="bdayDays">254</span><span class="bday-unit-label">Days</span></div>
+          <div class="bday-unit"><span class="bday-num" id="bdayHours">00</span><span class="bday-unit-label">Hours</span></div>
+          <div class="bday-unit"><span class="bday-num" id="bdayMins">00</span><span class="bday-unit-label">Mins</span></div>
+          <div class="bday-unit"><span class="bday-num" id="bdaySecs">00</span><span class="bday-unit-label">Secs</span></div>
+        </div>
+        <p class="bday-status" id="bdayStatus">Midnight UTC, Aug 29 2027 · next target rolls over to Aug 29, 2028</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= CALENDAR ================= -->
   <section class="section calendar-section" id="calendar">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">The calendar</p>
         <h2 class="section-title">Every on-sale day,<br><em>shaded by discount.</em></h2>
-        <p class="section-lead">Every on-sale day from 2017 through Jan 4, 2027, month by month in UTC. <strong>Each year is collapsed by default — click a year header (or a year chip) to open it.</strong> Deeper colours mean bigger cuts; the hatched cells mark the 2017 pre-order offer. Every shaded day is a button — click, tap or press Enter for exact times and price.</p>
+        <p class="section-lead">Every recorded on-sale day from 2017 through Jan 4, 2027, month by month in UTC — plus a clearly-labelled 2027 forecast you can switch off. <strong>Each year is collapsed by default — click a year header (or a year chip) to open it.</strong> Deeper colours mean bigger cuts; hatched cells mark the 2017 pre-order offer; a birthday hat marks <strong>August 29</strong> every year, with a golden “10” for the 2027 anniversary. Dashed cells in 2027 are predictions, not recorded sales.</p>
       </div>
 
       <div class="cal-toolbar" aria-label="Calendar controls">
@@ -1447,6 +1689,10 @@ ul,ol{margin:0;padding:0;list-style:none;}
           </div>
         </div>
         <div class="toolbar-actions">
+          <button class="tool-btn forecast-toggle" id="forecastToggle" type="button" aria-pressed="true" aria-controls="forecastPanel year-2027" aria-label="Turn off the 2027 sale forecast">
+            <span class="ft-switch" aria-hidden="true"></span>
+            <span>2027 forecast <strong id="forecastToggleState">On</strong></span>
+          </button>
           <button class="tool-btn" id="printBtn" type="button">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5V2h8v3.5M4 11.5H2.5v-6h11v6H12"/><rect x="4" y="9.5" width="8" height="4.5" rx=".6"/></svg>
             Print / PDF
@@ -1459,12 +1705,31 @@ ul,ol{margin:0;padding:0;list-style:none;}
       </div>
 
       <div class="legend" id="legend" aria-label="Colour legend"></div>
+
+      <section class="forecast-panel" id="forecastPanel" aria-labelledby="forecastTitle">
+        <div class="forecast-head">
+          <div class="forecast-head-copy">
+            <p class="forecast-eyebrow"><span class="forecast-pill">2027 forecast</span><span>Unofficial · Devolver publisher-sale pattern + Absolver history + Valve's 2027 dates</span></p>
+            <h3 class="forecast-title" id="forecastTitle">Seven windows where Absolver is likely to be discounted in 2027</h3>
+            <p class="forecast-lead">Dashed cells on the 2027 calendar show these predictions, not recorded sales. The model factors in <strong>Devolver Digital, Absolver's publisher</strong> — Absolver joined all three recent Devolver publisher sales on day one — plus Valve's published 2027 Steam Sale dates, Absolver's own seasonal rhythm, and the <strong>10th anniversary on Aug 29, 2027</strong>. Click any card or dashed day for the reasoning; switch predictions off any time with the <strong>2027 forecast</strong> toggle above.</p>
+          </div>
+          <div class="forecast-summary" aria-hidden="true">
+            <span class="forecast-total">7<small>forecast windows</small></span>
+            <span class="forecast-total forecast-total--alt">−90%<small>expected discount · $2.99</small></span>
+          </div>
+        </div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+        <p class="forecast-foot"><span><strong>Not an announcement:</strong> dates and discounts are set by Valve, Sloclap and Devolver Digital. This is independent, unofficial analysis.</span><span>Valve's official 2027 dates so far: Spring Mar 18–25 · Summer Jun 24 – Jul 8; Autumn &amp; Winter TBA.</span></p>
+      </section>
+
       <nav class="year-nav" id="yearNav" aria-label="Jump to a year"></nav>
       <div class="calendar-root" id="calendarRoot"></div>
 
       <div class="cal-footnote">
         <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s4.5-3.9 4.5-7.5a4.5 4.5 0 1 0-9 0c0 3.6 4.5 7.5 4.5 7.5Z"/><circle cx="8" cy="7" r="1.6"/></svg> Dates &amp; times in UTC · prices in USD</span>
         <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v3.5M8 5.1v.2"/></svg> 2026–2027 shade the ongoing Winter Sale through its scheduled end, Jan 4, 2027 · 18:00 UTC</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.2 5.8 14h8.4L10 4.2Z"/><path d="M8.7 8.6 11 9.6M7.9 10.8l2.2 1"/><path d="M4.8 14h10.4"/></svg> Birthday hats mark Aug 29 every year — the 2027 hat carries the 10th-anniversary “10”</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.2" stroke-dasharray="2.4 1.9"/></svg> Dashed 2027 cells are unofficial forecasts, not recorded sales — hide them with the forecast toggle</span>
       </div>
     </div>
   </section>
@@ -1767,7 +2032,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
       <div class="section-head">
         <p class="eyebrow">Sources &amp; credits</p>
         <h2 class="section-title">Where all the data<br><em>comes from.</em></h2>
-        <p class="section-lead">Every price, player count and achievement on this page traces back to a named public source. Historical prices come from IsThereAnyDeal; current pricing, player counts and achievements come from Valve's Steam endpoints, SteamCharts and Steam Community pages. No owner-count estimates or paywalled databases were used.</p>
+        <p class="section-lead">Every price, player count and achievement on this page traces back to a named public source. Historical prices come from IsThereAnyDeal; current pricing, player counts and achievements come from Valve's Steam endpoints, SteamCharts and Steam Community pages. The 2027 forecast draws on Valve's Steamworks events calendar and dated Devolver Digital publisher sales. No owner-count estimates or paywalled databases were used.</p>
       </div>
 
       <div class="credits-grid">
@@ -1781,7 +2046,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
         <article class="credit-card">
           <span class="credit-tag">Current price &amp; sale end</span>
           <h3>Valve Steam store <span class="credit-role">&amp; appdetails API</span></h3>
-          <p>US price snapshot on Dec 17, 2026 · 23:04 UTC: $2.99 (−90% from $29.99), plus release date, review total and the store countdown “SPECIAL PROMOTION! Offer ends January 4”. The Winter Sale's 10:00 Pacific (18:00 UTC) finish on Jan 4, 2027 is from Valve's Steamworks seasonal sale schedule, as published in 2026 Winter Sale timetables (metakgames.com, teczpert.com, freegg.gg).</p>
+          <p>US price snapshot on Dec 17, 2026 · 23:04 UTC: $2.99 (−90% from $29.99), plus release date, review total and the store countdown “SPECIAL PROMOTION! Offer ends January 4”. The Winter Sale's 10:00 Pacific (18:00 UTC) finish on Jan 4, 2027 is from Valve's Steamworks seasonal sale schedule, as published in 2026 Winter Sale timetables (metakgames.com, teczpert.com, freegg.gg). Valve's <a href="https://partner.steamgames.com/doc/marketing/upcoming_events?l=english" target="_blank" rel="noopener">Steamworks upcoming events calendar</a> lists the 2027 Steam Spring Sale (Mar 18–25) and Summer Sale (Jun 24 – Jul 8); Autumn and Winter 2027 dates were still TBA when checked on Dec 18, 2026.</p>
           <a href="https://store.steampowered.com/app/473690/" target="_blank" rel="noopener">store.steampowered.com/app/473690/ ↗</a>
         </article>
 
@@ -1797,6 +2062,13 @@ ul,ol{margin:0;padding:0;list-style:none;}
           <h3>Steam Web API <span class="credit-role">&amp; Steam Community</span></h3>
           <p>Global achievement percentages from <code>GetGlobalAchievementPercentagesForApp</code> (22 achievements, fetched Dec 18, 2026); names and descriptions from the Steam Community achievements page. Review figures from appdetails and the store page: 11,506 total reviews, 27 in the last 30 days (70% positive), 7,385 English reviews (74% positive).</p>
           <a href="https://steamcommunity.com/achievements/473690" target="_blank" rel="noopener">steamcommunity.com/achievements/473690 ↗</a>
+        </article>
+
+        <article class="credit-card">
+          <span class="credit-tag">Publisher sales &amp; forecast context</span>
+          <h3>Devolver Digital <span class="credit-role">publisher-sale dates</span></h3>
+          <p>Absolver's publisher and the publisher-side input to the 2027 forecast. Dated Devolver Steam publisher sales checked on Dec 18, 2026: the 15th Anniversary Sale (May 16–23, 2024), the Publisher Sale (Sep 18–25, 2025) and the 2026 Publisher Sale (Jun 11–25, 2026); Devolver also ran an Autumn Sale from Oct 1, 2026. Absolver's recorded periods #55, #66 and #71 began on day one of the 2024–2026 sales. The 2027 forecast window is modelled, not announced.</p>
+          <a href="https://devolverdigital.com/propaganda/devolvers-15th-anniversary-steam-publisher-sale" target="_blank" rel="noopener">devolverdigital.com · 15th Anniversary Sale ↗</a>
         </article>
 
         <article class="credit-card">
@@ -1818,7 +2090,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
         </article>
       </div>
 
-      <p class="credits-disclaimer">Absolver is © Sloclap, published by Devolver Digital. Steam, SteamDB, IsThereAnyDeal and SteamCharts are trademarks or services of their respective owners. This is an independent, unofficial archive and is not affiliated with or endorsed by any of them. Player statistics are proxies, not financial or player-base disclosures; figures are rounded and may change as sources update. Prices are US-storefront USD and vary by region.</p>
+      <p class="credits-disclaimer">Absolver is © Sloclap, published by Devolver Digital. Steam, SteamDB, IsThereAnyDeal and SteamCharts are trademarks or services of their respective owners. This is an independent, unofficial archive and is not affiliated with or endorsed by any of them. Player statistics are proxies, not financial or player-base disclosures; figures are rounded and may change as sources update. Prices are US-storefront USD and vary by region. The 2027 sale forecast is unofficial editorial analysis — not an announcement by Valve, Sloclap or Devolver Digital — and its dates, discounts and lengths may turn out to be wrong. Birthday hats mark August 29 each year: release day in 2017 and the 10th anniversary in 2027.</p>
     </div>
   </section>
 
@@ -1831,7 +2103,7 @@ ul,ol{margin:0;padding:0;list-style:none;}
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.2 21.8 12 12 21.8 2.2 12Z" stroke="currentColor" stroke-width="1.3"/><path d="M12 6.4 16.9 12 12 17.6 7.1 12Z" fill="currentColor"/></svg></span>
         <span class="brand-text"><span class="brand-name">Absolver</span><span class="brand-sub">Sale Archive</span></span>
       </div>
-      <p class="footer-note">An independent, unofficial record of Steam discounts and public player statistics for Absolver (App ID 473690). Prices: IsThereAnyDeal Steam price log and Valve's Steam store/appdetails API. Player counts: SteamCharts and Valve's Steam Web API. Achievements and reviews: Steam Web API, Steam Community and the Steam store. Game names, imagery and trademarks belong to their respective owners.</p>
+      <p class="footer-note">An independent, unofficial record of Steam discounts and public player statistics for Absolver (App ID 473690). Prices: IsThereAnyDeal Steam price log and Valve's Steam store/appdetails API. Player counts: SteamCharts and Valve's Steam Web API. Achievements and reviews: Steam Web API, Steam Community and the Steam store. Forecast windows and birthday marks are unofficial editorial additions informed by Devolver Digital's dated publisher sales and Valve's Steamworks sale calendar. Game names, imagery and trademarks belong to their respective owners.</p>
     </div>
     <div>
       <nav class="footer-links" aria-label="Links and sources">
@@ -1876,6 +2148,25 @@ ul,ol{margin:0;padding:0;list-style:none;}
   </div>
 </dialog>
 
+<dialog class="sale-dialog info-dialog" id="infoDialog" aria-labelledby="infoTitle">
+  <div class="dialog-top">
+    <span class="dialog-kicker" id="infoKicker">2027 forecast</span>
+    <button class="dialog-close" id="infoClose" type="button" aria-label="Close details">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    </button>
+  </div>
+  <div class="dialog-scroll" id="infoScroll"><div id="infoBody"></div></div>
+  <div class="dialog-nav" id="infoNav">
+    <button id="infoPrev" type="button">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg> Previous
+    </button>
+    <span class="dialog-count" id="infoCount">1 / 7</span>
+    <button id="infoNext" type="button">Next
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
+    </button>
+  </div>
+</dialog>
+
 <script src="tracker-status.js"></script>
 <script>
 window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Sloclap","publisher":"Devolver Digital","releaseDate":"2017-08-29","releaseLabel":"August 29, 2017","regularPrice":2999,"regularLabel":"$29.99","currency":"USD","region":"Steam · United States","saleEndIso":"2027-01-04T18:00:00Z","saleEndLabel":"Jan 4, 2027","saleEndTimeLabel":"18:00 UTC","saleEndShort":"Jan 4, 2027 · 18:00 UTC","saleEndNote":"Steam lists the offer ending January 4, 2027; the 18:00 UTC close follows Valve's Steam Winter Sale schedule (10:00 Pacific).","yearCount":11,"calendarSpan":"2017–2027","snapshotDate":"2026-12-18","snapshotLabel":"Dec 18, 2026","checkedAt":"2026-12-17T23:04:22Z","checkedLabel":"Dec 17, 2026 · 23:04 UTC","steamUrl":"https://store.steampowered.com/app/473690/","itadUrl":"https://isthereanydeal.com/game/absolver/history/","steamdbUrl":"https://steamdb.info/app/473690/","steamSnapshot":{"currency":"USD","initial":2999,"final":299,"discount_percent":90,"initial_formatted":"$29.99","final_formatted":"$2.99"},"shadedDays":757},"stats":{"totalPeriods":75,"completedSales":73,"preorderOffers":1,"ongoingSales":1,"completedDays":624.9,"completedDaysInclPreorder":666.4,"preorderDays":41.5,"ongoingDays":17.9,"ongoingEnds":"2027-01-04T18:00:00Z","completedDaysWithOngoing":684.4,"calendarDays":757,"deepestCut":90,"lowestPrice":299,"firstLowestStart":"2024-12-12T18:19:25Z","periodsAtLowest":13,"completedPeriodsAtLowest":12,"daysAtLowest":171.6,"daysAtLowestClosed":153.6,"longestId":71,"longestDays":28.0,"shortestId":59,"shortestDays":1.1,"medianDays":7.0,"averageDays":8.6,"medianCut":80,"averageCut":74.6,"longestGapDays":112.0,"longestGapPairs":[{"after":27,"before":28,"from":"2020-07-09","to":"2020-10-29"},{"after":35,"before":36,"from":"2021-07-08","to":"2021-10-28"}],"thursdayStarts":37,"decemberYearsWithSale":10,"cutCounts":{"10":1,"20":1,"33":1,"50":7,"60":5,"75":19,"80":28,"90":13},"closedCutCounts":{"20":1,"33":1,"50":7,"60":5,"75":19,"80":28,"90":12},"recent90Of14":true},"periods":[{"id":1,"type":"preorder","status":"completed","start":"2017-07-19T05:45:23Z","startTs":1500443123,"end":"2017-08-29T18:45:27Z","endTs":1504032327,"endSource":"recorded","startYear":2017,"endYear":2017,"cut":10,"price":2699,"regular":2999,"days":41.5417,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"pre","label":"Pre-order"},{"key":"low","label":"Record low"}],"note":"Pre-order offer: 10% off ahead of the Aug 29, 2017 launch."},{"id":2,"type":"sale","status":"completed","start":"2017-10-26T20:15:31Z","startTs":1509048931,"end":"2017-11-01T18:45:37Z","endTs":1509561937,"endSource":"recorded","startYear":2017,"endYear":2017,"cut":20,"price":2399,"regular":2999,"days":5.9376,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"First 20% discount."},{"id":3,"type":"sale","status":"completed","start":"2017-11-22T19:15:47Z","startTs":1511378147,"end":"2017-11-28T21:45:25Z","endTs":1511905525,"endSource":"recorded","startYear":2017,"endYear":2017,"cut":33,"price":2009,"regular":2999,"days":6.1039,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"First 33% discount."},{"id":4,"type":"sale","status":"completed","start":"2017-12-07T19:15:43Z","startTs":1512674143,"end":"2017-12-11T18:45:30Z","endTs":1513017930,"endSource":"recorded","startYear":2017,"endYear":2017,"cut":50,"price":1499,"regular":2999,"days":3.979,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"First 50% discount."},{"id":5,"type":"sale","status":"completed","start":"2017-12-19T00:15:38Z","startTs":1513642538,"end":"2018-01-04T22:15:49Z","endTs":1515104149,"endSource":"recorded","startYear":2017,"endYear":2018,"cut":50,"price":1499,"regular":2999,"days":16.9168,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2018."},{"id":6,"type":"sale","status":"completed","start":"2018-02-15T21:18:39Z","startTs":1518729519,"end":"2018-02-19T18:49:57Z","endTs":1519066197,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":50,"price":1499,"regular":2999,"days":3.8967,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":7,"type":"sale","status":"completed","start":"2018-05-10T20:50:36Z","startTs":1525985436,"end":"2018-05-14T18:22:02Z","endTs":1526322122,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":50,"price":1499,"regular":2999,"days":3.8968,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":8,"type":"sale","status":"completed","start":"2018-06-21T18:43:49Z","startTs":1529606629,"end":"2018-07-05T20:10:09Z","endTs":1530821409,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":50,"price":1499,"regular":2999,"days":14.06,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":9,"type":"sale","status":"completed","start":"2018-08-02T19:46:58Z","startTs":1533239218,"end":"2018-08-10T17:17:20Z","endTs":1533921440,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":50,"price":1499,"regular":2999,"days":7.8961,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[{"key":"free","label":"Free weekend"}],"note":"Ran alongside a free-to-play weekend."},{"id":10,"type":"sale","status":"completed","start":"2018-09-25T17:22:18Z","startTs":1537896138,"end":"2018-10-01T17:58:10Z","endTs":1538416690,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":50,"price":1499,"regular":2999,"days":6.0249,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":11,"type":"sale","status":"completed","start":"2018-10-30T00:53:15Z","startTs":1540860795,"end":"2018-11-01T18:15:45Z","endTs":1541096145,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":60,"price":1199,"regular":2999,"days":2.724,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"First 60% discount."},{"id":12,"type":"sale","status":"completed","start":"2018-11-21T22:55:22Z","startTs":1542840922,"end":"2018-11-27T23:15:43Z","endTs":1543360543,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":60,"price":1199,"regular":2999,"days":6.0141,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":13,"type":"sale","status":"completed","start":"2018-12-06T18:26:19Z","startTs":1544120779,"end":"2018-12-10T18:39:59Z","endTs":1544467199,"endSource":"recorded","startYear":2018,"endYear":2018,"cut":60,"price":1199,"regular":2999,"days":4.0095,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":14,"type":"sale","status":"completed","start":"2018-12-20T18:41:25Z","startTs":1545331285,"end":"2019-01-04T01:34:57Z","endTs":1546565697,"endSource":"recorded","startYear":2018,"endYear":2019,"cut":60,"price":1199,"regular":2999,"days":14.2872,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2019."},{"id":15,"type":"sale","status":"completed","start":"2019-02-04T21:58:44Z","startTs":1549317524,"end":"2019-02-11T22:20:59Z","endTs":1549923659,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":60,"price":1199,"regular":2999,"days":7.0155,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":16,"type":"sale","status":"completed","start":"2019-02-15T18:35:39Z","startTs":1550255739,"end":"2019-02-17T18:08:33Z","endTs":1550426913,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":750,"regular":2999,"days":1.9812,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"First 75% discount (listed at $7.50)."},{"id":17,"type":"sale","status":"completed","start":"2019-05-07T18:00:19Z","startTs":1557252019,"end":"2019-05-10T17:17:06Z","endTs":1557508626,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":2.97,"newDepth":false,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"New low of $7.49; later 75% sales settled here."},{"id":18,"type":"sale","status":"completed","start":"2019-06-10T03:04:32Z","startTs":1560135872,"end":"2019-06-14T17:54:13Z","endTs":1560534853,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":4.6178,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":19,"type":"sale","status":"completed","start":"2019-06-26T03:04:38Z","startTs":1561518278,"end":"2019-07-09T18:44:30Z","endTs":1562697870,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":13.6527,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":20,"type":"sale","status":"completed","start":"2019-08-29T17:21:42Z","startTs":1567099302,"end":"2019-09-05T17:35:09Z","endTs":1567704909,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":7.0093,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":21,"type":"sale","status":"completed","start":"2019-10-28T18:00:04Z","startTs":1572285604,"end":"2019-11-01T17:28:13Z","endTs":1572629293,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":3.9779,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":22,"type":"sale","status":"completed","start":"2019-11-10T17:21:12Z","startTs":1573406472,"end":"2019-11-12T16:22:13Z","endTs":1573575733,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":1.959,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":23,"type":"sale","status":"completed","start":"2019-11-26T18:56:41Z","startTs":1574794601,"end":"2019-12-03T18:26:22Z","endTs":1575397582,"endSource":"recorded","startYear":2019,"endYear":2019,"cut":75,"price":749,"regular":2999,"days":6.9789,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":24,"type":"sale","status":"completed","start":"2019-12-19T18:09:11Z","startTs":1576778951,"end":"2020-01-02T18:41:42Z","endTs":1577990502,"endSource":"recorded","startYear":2019,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":14.0226,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2020."},{"id":25,"type":"sale","status":"completed","start":"2020-01-23T18:30:24Z","startTs":1579804224,"end":"2020-01-27T18:27:50Z","endTs":1580149670,"endSource":"recorded","startYear":2020,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":3.9982,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":26,"type":"sale","status":"completed","start":"2020-04-16T17:21:38Z","startTs":1587057698,"end":"2020-04-20T17:22:30Z","endTs":1587403350,"endSource":"recorded","startYear":2020,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":4.0006,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":27,"type":"sale","status":"completed","start":"2020-06-25T18:34:44Z","startTs":1593110084,"end":"2020-07-09T17:34:41Z","endTs":1594316081,"endSource":"recorded","startYear":2020,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":13.9583,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":28,"type":"sale","status":"completed","start":"2020-10-29T17:07:41Z","startTs":1603991261,"end":"2020-11-02T18:27:27Z","endTs":1604341647,"endSource":"recorded","startYear":2020,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":4.0554,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":29,"type":"sale","status":"completed","start":"2020-11-12T18:21:24Z","startTs":1605205284,"end":"2020-11-16T18:21:18Z","endTs":1605550878,"endSource":"recorded","startYear":2020,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":3.9999,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":30,"type":"sale","status":"completed","start":"2020-11-25T18:33:14Z","startTs":1606329194,"end":"2020-12-01T18:25:25Z","endTs":1606847125,"endSource":"recorded","startYear":2020,"endYear":2020,"cut":75,"price":749,"regular":2999,"days":5.9946,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":31,"type":"sale","status":"completed","start":"2020-12-22T19:01:07Z","startTs":1608663667,"end":"2021-01-05T18:57:26Z","endTs":1609873046,"endSource":"recorded","startYear":2020,"endYear":2021,"cut":75,"price":749,"regular":2999,"days":13.9974,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2021."},{"id":32,"type":"sale","status":"completed","start":"2021-02-08T20:21:10Z","startTs":1612815670,"end":"2021-02-15T18:23:55Z","endTs":1613413435,"endSource":"recorded","startYear":2021,"endYear":2021,"cut":75,"price":749,"regular":2999,"days":6.9186,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":33,"type":"sale","status":"completed","start":"2021-05-06T17:18:13Z","startTs":1620321493,"end":"2021-05-11T17:18:54Z","endTs":1620753534,"endSource":"recorded","startYear":2021,"endYear":2021,"cut":80,"price":599,"regular":2999,"days":5.0005,"newDepth":true,"recordLow":true,"crossesYear":false,"tags":[{"key":"low","label":"Record low"}],"note":"First 80% discount."},{"id":34,"type":"sale","status":"completed","start":"2021-05-27T17:30:09Z","startTs":1622136609,"end":"2021-05-31T17:25:31Z","endTs":1622481931,"endSource":"recorded","startYear":2021,"endYear":2021,"cut":75,"price":749,"regular":2999,"days":3.9968,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":35,"type":"sale","status":"completed","start":"2021-06-24T21:41:22Z","startTs":1624570882,"end":"2021-07-08T18:36:13Z","endTs":1625769373,"endSource":"recorded","startYear":2021,"endYear":2021,"cut":75,"price":749,"regular":2999,"days":13.8714,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":36,"type":"sale","status":"completed","start":"2021-10-28T18:12:02Z","startTs":1635444722,"end":"2021-11-01T18:14:48Z","endTs":1635790488,"endSource":"recorded","startYear":2021,"endYear":2021,"cut":80,"price":599,"regular":2999,"days":4.0019,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":37,"type":"sale","status":"completed","start":"2021-11-24T18:12:50Z","startTs":1637777570,"end":"2021-12-01T19:08:34Z","endTs":1638385714,"endSource":"recorded","startYear":2021,"endYear":2021,"cut":80,"price":599,"regular":2999,"days":7.0387,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":38,"type":"sale","status":"completed","start":"2021-12-22T22:14:02Z","startTs":1640211242,"end":"2022-01-05T19:35:19Z","endTs":1641411319,"endSource":"recorded","startYear":2021,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":13.8898,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2022."},{"id":39,"type":"sale","status":"completed","start":"2022-01-27T18:55:09Z","startTs":1643309709,"end":"2022-02-03T18:10:17Z","endTs":1643911817,"endSource":"recorded","startYear":2022,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":6.9688,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":40,"type":"sale","status":"completed","start":"2022-02-07T19:16:45Z","startTs":1644261405,"end":"2022-02-14T18:39:54Z","endTs":1644863994,"endSource":"recorded","startYear":2022,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":6.9744,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":41,"type":"sale","status":"completed","start":"2022-05-05T17:50:52Z","startTs":1651773052,"end":"2022-05-16T17:06:01Z","endTs":1652720761,"endSource":"recorded","startYear":2022,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":10.9689,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":42,"type":"sale","status":"completed","start":"2022-06-23T23:11:16Z","startTs":1656025876,"end":"2022-07-07T17:06:51Z","endTs":1657213611,"endSource":"recorded","startYear":2022,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":13.7469,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":43,"type":"sale","status":"completed","start":"2022-08-29T17:12:59Z","startTs":1661793179,"end":"2022-09-05T17:30:34Z","endTs":1662399034,"endSource":"recorded","startYear":2022,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":7.0122,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":44,"type":"sale","status":"completed","start":"2022-11-22T22:34:07Z","startTs":1669156447,"end":"2022-11-29T18:36:25Z","endTs":1669746985,"endSource":"recorded","startYear":2022,"endYear":2022,"cut":80,"price":599,"regular":2999,"days":6.8349,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":45,"type":"sale","status":"completed","start":"2022-12-22T18:23:25Z","startTs":1671733405,"end":"2023-01-05T21:37:01Z","endTs":1672954621,"endSource":"recorded","startYear":2022,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":14.1344,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2023."},{"id":46,"type":"sale","status":"completed","start":"2023-01-18T04:18:15Z","startTs":1674015495,"end":"2023-01-27T04:03:19Z","endTs":1674792199,"endSource":"recorded","startYear":2023,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":8.9896,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":47,"type":"sale","status":"completed","start":"2023-03-16T18:41:15Z","startTs":1678992075,"end":"2023-03-23T21:37:24Z","endTs":1679607444,"endSource":"recorded","startYear":2023,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":7.1223,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":48,"type":"sale","status":"completed","start":"2023-04-27T17:15:37Z","startTs":1682615737,"end":"2023-05-08T17:24:47Z","endTs":1683566687,"endSource":"recorded","startYear":2023,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":11.0064,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":49,"type":"sale","status":"completed","start":"2023-06-29T17:25:12Z","startTs":1688059512,"end":"2023-07-13T17:24:51Z","endTs":1689269091,"endSource":"recorded","startYear":2023,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":13.9998,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":50,"type":"sale","status":"completed","start":"2023-09-27T17:19:02Z","startTs":1695835142,"end":"2023-10-05T17:19:58Z","endTs":1696526398,"endSource":"recorded","startYear":2023,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":8.0006,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":51,"type":"sale","status":"completed","start":"2023-11-21T18:25:47Z","startTs":1700591147,"end":"2023-11-28T18:57:19Z","endTs":1701197839,"endSource":"recorded","startYear":2023,"endYear":2023,"cut":80,"price":599,"regular":2999,"days":7.0219,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":52,"type":"sale","status":"completed","start":"2023-12-22T00:04:30Z","startTs":1703203470,"end":"2024-01-04T18:48:55Z","endTs":1704394135,"endSource":"recorded","startYear":2023,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":13.7808,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2024."},{"id":53,"type":"sale","status":"completed","start":"2024-02-06T18:19:40Z","startTs":1707243580,"end":"2024-02-15T18:18:48Z","endTs":1708021128,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":8.9994,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":54,"type":"sale","status":"completed","start":"2024-03-14T17:25:24Z","startTs":1710437124,"end":"2024-03-21T17:22:29Z","endTs":1711041749,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":6.998,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":55,"type":"sale","status":"completed","start":"2024-05-16T17:18:06Z","startTs":1715879886,"end":"2024-05-23T17:15:31Z","endTs":1716484531,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":6.9982,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":56,"type":"sale","status":"completed","start":"2024-06-27T17:30:05Z","startTs":1719509405,"end":"2024-07-11T17:25:53Z","endTs":1720718753,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":13.9971,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":57,"type":"sale","status":"completed","start":"2024-07-15T17:16:09Z","startTs":1721063769,"end":"2024-07-22T17:16:49Z","endTs":1721668609,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":7.0005,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":58,"type":"sale","status":"completed","start":"2024-08-26T17:18:02Z","startTs":1724692682,"end":"2024-09-02T17:18:12Z","endTs":1725297492,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":7.0001,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":59,"type":"sale","status":"completed","start":"2024-10-22T17:15:30Z","startTs":1729617330,"end":"2024-10-23T20:30:10Z","endTs":1729715410,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":1.1352,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[{"key":"short","label":"Shortest ever"}],"note":"Shortest completed sale on record."},{"id":60,"type":"sale","status":"completed","start":"2024-10-28T17:58:50Z","startTs":1730138330,"end":"2024-11-03T18:15:12Z","endTs":1730657712,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":6.0114,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":61,"type":"sale","status":"completed","start":"2024-11-27T20:40:38Z","startTs":1732740038,"end":"2024-12-04T18:24:42Z","endTs":1733336682,"endSource":"recorded","startYear":2024,"endYear":2024,"cut":80,"price":599,"regular":2999,"days":6.9056,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":62,"type":"sale","status":"completed","start":"2024-12-12T18:19:25Z","startTs":1734027565,"end":"2025-01-02T18:23:34Z","endTs":1735842214,"endSource":"recorded","startYear":2024,"endYear":2025,"cut":90,"price":299,"regular":2999,"days":21.0029,"newDepth":true,"recordLow":true,"crossesYear":true,"tags":[{"key":"low","label":"All-time low"},{"key":"newyear","label":"New Year"}],"note":"First 90% discount and first time at $2.99 — the all-time low. Runs across New Year into 2025."},{"id":63,"type":"sale","status":"completed","start":"2025-01-27T18:30:35Z","startTs":1738002635,"end":"2025-02-03T18:26:29Z","endTs":1738607189,"endSource":"recorded","startYear":2025,"endYear":2025,"cut":90,"price":299,"regular":2999,"days":6.9972,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":64,"type":"sale","status":"completed","start":"2025-03-10T17:16:03Z","startTs":1741626963,"end":"2025-03-20T17:23:38Z","endTs":1742491418,"endSource":"recorded","startYear":2025,"endYear":2025,"cut":90,"price":299,"regular":2999,"days":10.0053,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":65,"type":"sale","status":"completed","start":"2025-06-19T22:03:37Z","startTs":1750370617,"end":"2025-07-10T17:23:22Z","endTs":1752168202,"endSource":"recorded","startYear":2025,"endYear":2025,"cut":90,"price":299,"regular":2999,"days":20.8054,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":66,"type":"sale","status":"completed","start":"2025-09-18T17:17:59Z","startTs":1758215879,"end":"2025-09-25T17:19:08Z","endTs":1758820748,"endSource":"recorded","startYear":2025,"endYear":2025,"cut":90,"price":299,"regular":2999,"days":7.0008,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":67,"type":"sale","status":"completed","start":"2025-09-29T21:07:40Z","startTs":1759180060,"end":"2025-10-06T17:24:36Z","endTs":1759771476,"endSource":"recorded","startYear":2025,"endYear":2025,"cut":90,"price":299,"regular":2999,"days":6.8451,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":68,"type":"sale","status":"completed","start":"2025-12-18T19:02:36Z","startTs":1766084556,"end":"2026-01-05T18:20:28Z","endTs":1767637228,"endSource":"recorded","startYear":2025,"endYear":2026,"cut":90,"price":299,"regular":2999,"days":17.9707,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"newyear","label":"New Year"}],"note":"Runs across New Year into 2026."},{"id":69,"type":"sale","status":"completed","start":"2026-02-09T18:20:16Z","startTs":1770661216,"end":"2026-02-16T18:27:42Z","endTs":1771266462,"endSource":"recorded","startYear":2026,"endYear":2026,"cut":90,"price":299,"regular":2999,"days":7.0052,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":70,"type":"sale","status":"completed","start":"2026-03-19T17:29:33Z","startTs":1773941373,"end":"2026-03-26T17:23:28Z","endTs":1774545808,"endSource":"recorded","startYear":2026,"endYear":2026,"cut":90,"price":299,"regular":2999,"days":6.9958,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":71,"type":"sale","status":"completed","start":"2026-06-11T17:25:42Z","startTs":1781198742,"end":"2026-07-09T17:23:42Z","endTs":1783617822,"endSource":"recorded","startYear":2026,"endYear":2026,"cut":90,"price":299,"regular":2999,"days":27.9986,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[{"key":"long","label":"Longest ever"}],"note":"Longest sale on record — 28 days."},{"id":72,"type":"sale","status":"completed","start":"2026-07-25T17:31:46Z","startTs":1785000706,"end":"2026-07-30T17:22:07Z","endTs":1785432127,"endSource":"recorded","startYear":2026,"endYear":2026,"cut":80,"price":599,"regular":2999,"days":4.9933,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":"The only 80% discount in the 90%-off era."},{"id":73,"type":"sale","status":"completed","start":"2026-09-21T17:21:01Z","startTs":1790011261,"end":"2026-10-08T17:29:39Z","endTs":1791480579,"endSource":"recorded","startYear":2026,"endYear":2026,"cut":90,"price":299,"regular":2999,"days":17.006,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":74,"type":"sale","status":"completed","start":"2026-11-26T18:18:58Z","startTs":1795717138,"end":"2026-11-30T18:36:39Z","endTs":1796063799,"endSource":"recorded","startYear":2026,"endYear":2026,"cut":90,"price":299,"regular":2999,"days":4.0123,"newDepth":false,"recordLow":false,"crossesYear":false,"tags":[],"note":""},{"id":75,"type":"ongoing","status":"ongoing","start":"2026-12-17T19:54:13Z","startTs":1797537253,"end":"2027-01-04T18:00:00Z","endTs":1799085600,"endSource":"scheduled","startYear":2026,"endYear":2027,"cut":90,"price":299,"regular":2999,"days":17.9207,"newDepth":false,"recordLow":false,"crossesYear":true,"tags":[{"key":"ongoing","label":"On sale now"},{"key":"newyear","label":"New Year"}],"note":"Ongoing sale — the Steam Winter Sale. Steam lists the offer ending January 4, 2027; the 18:00 UTC close follows Valve's Winter Sale schedule (10:00 Pacific). Runs across New Year into 2027."}],"years":[{"year":2017,"periods":5,"startsInYear":5,"sales":4,"preorder":1,"ongoing":0,"calendarDays":74,"maxCut":50,"monthDays":[0,0,0,0,0,0,13,29,0,6,8,18]},{"year":2018,"periods":10,"startsInYear":9,"sales":10,"preorder":0,"ongoing":0,"calendarDays":72,"maxCut":60,"monthDays":[4,5,0,0,5,10,5,9,6,3,8,17]},{"year":2019,"periods":11,"startsInYear":10,"sales":11,"preorder":0,"ongoing":0,"calendarDays":75,"maxCut":75,"monthDays":[4,11,0,0,4,10,9,3,5,4,9,16]},{"year":2020,"periods":8,"startsInYear":7,"sales":8,"preorder":0,"ongoing":0,"calendarDays":54,"maxCut":75,"monthDays":[7,0,0,5,0,6,9,0,0,3,13,11]},{"year":2021,"periods":8,"startsInYear":7,"sales":8,"preorder":0,"ongoing":0,"calendarDays":62,"maxCut":80,"monthDays":[5,8,0,0,11,7,8,0,0,4,8,11]},{"year":2022,"periods":8,"startsInYear":7,"sales":8,"preorder":0,"ongoing":0,"calendarDays":74,"maxCut":80,"monthDays":[10,11,0,0,12,8,7,3,5,0,8,10]},{"year":2023,"periods":8,"startsInYear":7,"sales":8,"preorder":0,"ongoing":0,"calendarDays":77,"maxCut":80,"monthDays":[15,0,8,4,8,2,13,0,4,5,8,10]},{"year":2024,"periods":11,"startsInYear":10,"sales":11,"preorder":0,"ongoing":0,"calendarDays":98,"maxCut":90,"monthDays":[4,10,8,0,8,4,19,6,2,6,7,24]},{"year":2025,"periods":7,"startsInYear":6,"sales":7,"preorder":0,"ongoing":0,"calendarDays":73,"maxCut":90,"monthDays":[7,3,11,0,0,12,10,0,10,6,0,14]},{"year":2026,"periods":8,"startsInYear":7,"sales":7,"preorder":0,"ongoing":1,"calendarDays":94,"maxCut":90,"monthDays":[5,8,8,0,0,20,15,0,10,8,5,15]},{"year":2027,"periods":1,"startsInYear":0,"sales":0,"preorder":0,"ongoing":1,"calendarDays":4,"maxCut":90,"monthDays":[4,0,0,0,0,0,0,0,0,0,0,0]}],"milestones":[{"cut":10,"id":1,"date":"2017-07-19T05:45:23Z","price":2699,"startLabel":"Jul 19, 2017"},{"cut":20,"id":2,"date":"2017-10-26T20:15:31Z","price":2399,"startLabel":"Oct 26, 2017"},{"cut":33,"id":3,"date":"2017-11-22T19:15:47Z","price":2009,"startLabel":"Nov 22, 2017"},{"cut":50,"id":4,"date":"2017-12-07T19:15:43Z","price":1499,"startLabel":"Dec 7, 2017"},{"cut":60,"id":11,"date":"2018-10-30T00:53:15Z","price":1199,"startLabel":"Oct 30, 2018"},{"cut":75,"id":16,"date":"2019-02-15T18:35:39Z","price":750,"startLabel":"Feb 15, 2019"},{"cut":80,"id":33,"date":"2021-05-06T17:18:13Z","price":599,"startLabel":"May 6, 2021"},{"cut":90,"id":62,"date":"2024-12-12T18:19:25Z","price":299,"startLabel":"Dec 12, 2024"}],"recentYearRows":[{"after":27,"before":28,"days":111.98,"from":"2020-07-09","to":"2020-10-29"},{"after":35,"before":36,"days":111.98,"from":"2021-07-08","to":"2021-10-28"},{"after":64,"before":65,"days":91.19,"from":"2025-03-20","to":"2025-06-19"}],"player":{"source":"SteamCharts monthly player chart for Absolver (app 473690), fetched Dec 18, 2026; Steam Web API current players and global achievements; Steam store page and appdetails.","fetched":"2026-12-18","chartsUrl":"https://steamcharts.com/app/473690","chartsSnapshot":{"playingNow":37,"peak24h":39,"allTimePeak":18921,"last30Avg":32.72,"last30GainPct":13.85,"last30Peak":142,"fetchedAt":"2026-12-17T23:54:25Z"},"officialCurrentPlayers":{"count":31,"checkedAt":"2026-12-17T23:54:25Z","apiUrl":"https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=473690"},"reviews":{"total":11506,"recent30d":27,"recent30dPositivePct":70,"englishTotal":7385,"englishPositivePct":74},"months":[{"ym":"2017-08","label":"August 2017","avg":745.38,"peak":18921,"saleDays":29,"maxCut":10,"starts":[]},{"ym":"2017-09","label":"September 2017","avg":1685.03,"peak":8745,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2017-10","label":"October 2017","avg":190.3,"peak":482,"saleDays":6,"maxCut":20,"starts":[2]},{"ym":"2017-11","label":"November 2017","avg":142.66,"peak":338,"saleDays":8,"maxCut":33,"starts":[3]},{"ym":"2017-12","label":"December 2017","avg":426.54,"peak":1735,"saleDays":18,"maxCut":50,"starts":[4,5]},{"ym":"2018-01","label":"January 2018","avg":181.2,"peak":571,"saleDays":4,"maxCut":50,"starts":[]},{"ym":"2018-02","label":"February 2018","avg":95.76,"peak":204,"saleDays":5,"maxCut":50,"starts":[6]},{"ym":"2018-03","label":"March 2018","avg":76.12,"peak":219,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2018-04","label":"April 2018","avg":77.91,"peak":145,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2018-05","label":"May 2018","avg":118.61,"peak":474,"saleDays":5,"maxCut":50,"starts":[7]},{"ym":"2018-06","label":"June 2018","avg":107.85,"peak":277,"saleDays":10,"maxCut":50,"starts":[8]},{"ym":"2018-07","label":"July 2018","avg":114.86,"peak":212,"saleDays":5,"maxCut":50,"starts":[]},{"ym":"2018-08","label":"August 2018","avg":450.6,"peak":3932,"saleDays":9,"maxCut":50,"starts":[9]},{"ym":"2018-09","label":"September 2018","avg":221.88,"peak":1239,"saleDays":6,"maxCut":50,"starts":[10]},{"ym":"2018-10","label":"October 2018","avg":231.6,"peak":946,"saleDays":3,"maxCut":60,"starts":[11]},{"ym":"2018-11","label":"November 2018","avg":79.12,"peak":168,"saleDays":8,"maxCut":60,"starts":[12]},{"ym":"2018-12","label":"December 2018","avg":106.82,"peak":260,"saleDays":17,"maxCut":60,"starts":[13,14]},{"ym":"2019-01","label":"January 2019","avg":77.46,"peak":164,"saleDays":4,"maxCut":60,"starts":[]},{"ym":"2019-02","label":"February 2019","avg":119.34,"peak":596,"saleDays":11,"maxCut":75,"starts":[15,16]},{"ym":"2019-03","label":"March 2019","avg":123.75,"peak":328,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2019-04","label":"April 2019","avg":93.69,"peak":253,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2019-05","label":"May 2019","avg":101.5,"peak":364,"saleDays":4,"maxCut":75,"starts":[17]},{"ym":"2019-06","label":"June 2019","avg":75.23,"peak":163,"saleDays":10,"maxCut":75,"starts":[18,19]},{"ym":"2019-07","label":"July 2019","avg":66.18,"peak":125,"saleDays":9,"maxCut":75,"starts":[]},{"ym":"2019-08","label":"August 2019","avg":88.57,"peak":718,"saleDays":3,"maxCut":75,"starts":[20]},{"ym":"2019-09","label":"September 2019","avg":133.14,"peak":741,"saleDays":5,"maxCut":75,"starts":[]},{"ym":"2019-10","label":"October 2019","avg":40.14,"peak":89,"saleDays":4,"maxCut":75,"starts":[21]},{"ym":"2019-11","label":"November 2019","avg":54.25,"peak":119,"saleDays":9,"maxCut":75,"starts":[22,23]},{"ym":"2019-12","label":"December 2019","avg":59.26,"peak":124,"saleDays":16,"maxCut":75,"starts":[24]},{"ym":"2020-01","label":"January 2020","avg":47.6,"peak":120,"saleDays":7,"maxCut":75,"starts":[25]},{"ym":"2020-02","label":"February 2020","avg":41.81,"peak":86,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2020-03","label":"March 2020","avg":42.8,"peak":84,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2020-04","label":"April 2020","avg":205.79,"peak":1398,"saleDays":5,"maxCut":75,"starts":[26]},{"ym":"2020-05","label":"May 2020","avg":62.38,"peak":124,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2020-06","label":"June 2020","avg":54.29,"peak":126,"saleDays":6,"maxCut":75,"starts":[27]},{"ym":"2020-07","label":"July 2020","avg":63.29,"peak":134,"saleDays":9,"maxCut":75,"starts":[]},{"ym":"2020-08","label":"August 2020","avg":56.85,"peak":164,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2020-09","label":"September 2020","avg":52.2,"peak":98,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2020-10","label":"October 2020","avg":56.48,"peak":130,"saleDays":3,"maxCut":75,"starts":[28]},{"ym":"2020-11","label":"November 2020","avg":95.82,"peak":331,"saleDays":13,"maxCut":75,"starts":[29,30]},{"ym":"2020-12","label":"December 2020","avg":61.3,"peak":176,"saleDays":11,"maxCut":75,"starts":[31]},{"ym":"2021-01","label":"January 2021","avg":61.24,"peak":173,"saleDays":5,"maxCut":75,"starts":[]},{"ym":"2021-02","label":"February 2021","avg":75.47,"peak":150,"saleDays":8,"maxCut":75,"starts":[32]},{"ym":"2021-03","label":"March 2021","avg":86.84,"peak":155,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2021-04","label":"April 2021","avg":62.41,"peak":109,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2021-05","label":"May 2021","avg":177.97,"peak":618,"saleDays":11,"maxCut":80,"starts":[33,34]},{"ym":"2021-06","label":"June 2021","avg":82.54,"peak":193,"saleDays":7,"maxCut":75,"starts":[35]},{"ym":"2021-07","label":"July 2021","avg":71.14,"peak":162,"saleDays":8,"maxCut":75,"starts":[]},{"ym":"2021-08","label":"August 2021","avg":50.05,"peak":83,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2021-09","label":"September 2021","avg":53.34,"peak":89,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2021-10","label":"October 2021","avg":56.28,"peak":257,"saleDays":4,"maxCut":80,"starts":[36]},{"ym":"2021-11","label":"November 2021","avg":78.27,"peak":196,"saleDays":8,"maxCut":80,"starts":[37]},{"ym":"2021-12","label":"December 2021","avg":86.98,"peak":248,"saleDays":11,"maxCut":80,"starts":[38]},{"ym":"2022-01","label":"January 2022","avg":102.97,"peak":249,"saleDays":10,"maxCut":80,"starts":[39]},{"ym":"2022-02","label":"February 2022","avg":201.57,"peak":614,"saleDays":11,"maxCut":80,"starts":[40]},{"ym":"2022-03","label":"March 2022","avg":50.4,"peak":110,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2022-04","label":"April 2022","avg":40.33,"peak":78,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2022-05","label":"May 2022","avg":100.03,"peak":364,"saleDays":12,"maxCut":80,"starts":[41]},{"ym":"2022-06","label":"June 2022","avg":44.59,"peak":106,"saleDays":8,"maxCut":80,"starts":[42]},{"ym":"2022-07","label":"July 2022","avg":48.21,"peak":109,"saleDays":7,"maxCut":80,"starts":[]},{"ym":"2022-08","label":"August 2022","avg":38.22,"peak":118,"saleDays":3,"maxCut":80,"starts":[43]},{"ym":"2022-09","label":"September 2022","avg":54.35,"peak":173,"saleDays":5,"maxCut":80,"starts":[]},{"ym":"2022-10","label":"October 2022","avg":32.55,"peak":67,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2022-11","label":"November 2022","avg":35.81,"peak":94,"saleDays":8,"maxCut":80,"starts":[44]},{"ym":"2022-12","label":"December 2022","avg":40.68,"peak":100,"saleDays":10,"maxCut":80,"starts":[45]},{"ym":"2023-01","label":"January 2023","avg":65.55,"peak":158,"saleDays":15,"maxCut":80,"starts":[46]},{"ym":"2023-02","label":"February 2023","avg":37.02,"peak":80,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2023-03","label":"March 2023","avg":37.72,"peak":85,"saleDays":8,"maxCut":80,"starts":[47]},{"ym":"2023-04","label":"April 2023","avg":37.51,"peak":126,"saleDays":4,"maxCut":80,"starts":[48]},{"ym":"2023-05","label":"May 2023","avg":42.06,"peak":111,"saleDays":8,"maxCut":80,"starts":[]},{"ym":"2023-06","label":"June 2023","avg":27.21,"peak":75,"saleDays":2,"maxCut":80,"starts":[49]},{"ym":"2023-07","label":"July 2023","avg":39.79,"peak":94,"saleDays":13,"maxCut":80,"starts":[]},{"ym":"2023-08","label":"August 2023","avg":22.22,"peak":45,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2023-09","label":"September 2023","avg":25.08,"peak":95,"saleDays":4,"maxCut":80,"starts":[50]},{"ym":"2023-10","label":"October 2023","avg":33.35,"peak":117,"saleDays":5,"maxCut":80,"starts":[]},{"ym":"2023-11","label":"November 2023","avg":29.33,"peak":80,"saleDays":8,"maxCut":80,"starts":[51]},{"ym":"2023-12","label":"December 2023","avg":35.59,"peak":102,"saleDays":10,"maxCut":80,"starts":[52]},{"ym":"2024-01","label":"January 2024","avg":34.84,"peak":85,"saleDays":4,"maxCut":80,"starts":[]},{"ym":"2024-02","label":"February 2024","avg":34.78,"peak":99,"saleDays":10,"maxCut":80,"starts":[53]},{"ym":"2024-03","label":"March 2024","avg":30.5,"peak":84,"saleDays":8,"maxCut":80,"starts":[54]},{"ym":"2024-04","label":"April 2024","avg":25.41,"peak":55,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2024-05","label":"May 2024","avg":33.53,"peak":120,"saleDays":8,"maxCut":80,"starts":[55]},{"ym":"2024-06","label":"June 2024","avg":22.82,"peak":73,"saleDays":4,"maxCut":80,"starts":[56]},{"ym":"2024-07","label":"July 2024","avg":43.02,"peak":121,"saleDays":19,"maxCut":80,"starts":[57]},{"ym":"2024-08","label":"August 2024","avg":34.28,"peak":101,"saleDays":6,"maxCut":80,"starts":[58]},{"ym":"2024-09","label":"September 2024","avg":32.58,"peak":116,"saleDays":2,"maxCut":80,"starts":[]},{"ym":"2024-10","label":"October 2024","avg":28.52,"peak":88,"saleDays":6,"maxCut":80,"starts":[59,60]},{"ym":"2024-11","label":"November 2024","avg":30.74,"peak":83,"saleDays":7,"maxCut":80,"starts":[61]},{"ym":"2024-12","label":"December 2024","avg":49.61,"peak":111,"saleDays":24,"maxCut":90,"starts":[62]},{"ym":"2025-01","label":"January 2025","avg":41.26,"peak":135,"saleDays":7,"maxCut":90,"starts":[63]},{"ym":"2025-02","label":"February 2025","avg":33.94,"peak":119,"saleDays":3,"maxCut":90,"starts":[]},{"ym":"2025-03","label":"March 2025","avg":36.71,"peak":98,"saleDays":11,"maxCut":90,"starts":[64]},{"ym":"2025-04","label":"April 2025","avg":24.22,"peak":63,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2025-05","label":"May 2025","avg":21.04,"peak":49,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2025-06","label":"June 2025","avg":42.17,"peak":132,"saleDays":12,"maxCut":90,"starts":[65]},{"ym":"2025-07","label":"July 2025","avg":39.11,"peak":101,"saleDays":10,"maxCut":90,"starts":[]},{"ym":"2025-08","label":"August 2025","avg":23.58,"peak":50,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2025-09","label":"September 2025","avg":29.55,"peak":107,"saleDays":10,"maxCut":90,"starts":[66,67]},{"ym":"2025-10","label":"October 2025","avg":23.24,"peak":87,"saleDays":6,"maxCut":90,"starts":[]},{"ym":"2025-11","label":"November 2025","avg":18.95,"peak":45,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2025-12","label":"December 2025","avg":24.07,"peak":65,"saleDays":14,"maxCut":90,"starts":[68]},{"ym":"2026-01","label":"January 2026","avg":22.09,"peak":72,"saleDays":5,"maxCut":90,"starts":[]},{"ym":"2026-02","label":"February 2026","avg":27.16,"peak":84,"saleDays":8,"maxCut":90,"starts":[69]},{"ym":"2026-03","label":"March 2026","avg":21.14,"peak":65,"saleDays":8,"maxCut":90,"starts":[70]},{"ym":"2026-04","label":"April 2026","avg":18.58,"peak":42,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2026-05","label":"May 2026","avg":16.64,"peak":40,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2026-06","label":"June 2026","avg":35.86,"peak":108,"saleDays":20,"maxCut":90,"starts":[71]},{"ym":"2026-07","label":"July 2026","avg":31.39,"peak":95,"saleDays":15,"maxCut":90,"starts":[72]},{"ym":"2026-08","label":"August 2026","avg":16.67,"peak":37,"saleDays":0,"maxCut":0,"starts":[]},{"ym":"2026-09","label":"September 2026","avg":27.05,"peak":80,"saleDays":10,"maxCut":90,"starts":[73]},{"ym":"2026-10","label":"October 2026","avg":27.26,"peak":95,"saleDays":8,"maxCut":90,"starts":[]},{"ym":"2026-11","label":"November 2026","avg":28.74,"peak":142,"saleDays":5,"maxCut":90,"starts":[74]}],"yearly":[{"year":2017,"partial":true,"months":5,"avg":637.98,"peak":18921,"saleDays":61,"maxCut":50,"yoy":null},{"year":2018,"partial":false,"months":12,"avg":155.19,"peak":3932,"saleDays":72,"maxCut":60,"yoy":-75.7},{"year":2019,"partial":false,"months":12,"avg":86.04,"peak":741,"saleDays":75,"maxCut":75,"yoy":-44.6},{"year":2020,"partial":false,"months":12,"avg":70.05,"peak":1398,"saleDays":54,"maxCut":75,"yoy":-18.6},{"year":2021,"partial":false,"months":12,"avg":78.54,"peak":618,"saleDays":62,"maxCut":80,"yoy":12.1},{"year":2022,"partial":false,"months":12,"avg":65.81,"peak":614,"saleDays":74,"maxCut":80,"yoy":-16.2},{"year":2023,"partial":false,"months":12,"avg":36.04,"peak":158,"saleDays":77,"maxCut":80,"yoy":-45.2},{"year":2024,"partial":false,"months":12,"avg":33.39,"peak":121,"saleDays":98,"maxCut":90,"yoy":-7.4},{"year":2025,"partial":false,"months":12,"avg":29.82,"peak":135,"saleDays":73,"maxCut":90,"yoy":-10.7},{"year":2026,"partial":true,"months":11,"avg":24.78,"peak":142,"saleDays":79,"maxCut":90,"yoy":null}],"achievements":[{"apiName":"ACH_AI_OFF_LEDGE","name":"This is Adal!","desc":"Push AI off ledge","pct":60.5},{"apiName":"ACH_LOOT_ONE_WEAPON","name":"Gear up","desc":"Loot 1 weapon","pct":54.3},{"apiName":"ACH_KILL_KURETZ","name":"Kuretz","desc":"Kill Kuretz","pct":52.2},{"apiName":"ACH_MASTER_NEW_ATTACK","name":"Make your Move","desc":"Master 1 new Attack","pct":41.3},{"apiName":"ACH_KILL_CARGAL_AND_KILNOR","name":"Cargal & Kilnor","desc":"Kill Cargal & Kilnor","pct":38.4},{"apiName":"ACH_KILL_ALL_MINIBOSSES","name":"Finding your Marks","desc":"Kill all marked ones with one character","pct":32.6},{"apiName":"ACH_JOIN_SCHOOL","name":"White Belt","desc":"Join a school","pct":30.0},{"apiName":"ACH_ABSOLVER","name":"Absolver","desc":"Become an Absolver","pct":29.9},{"apiName":"ACH_KILL_RISRYN","name":"Risryn","desc":"Kill Risryn","pct":29.6},{"apiName":"ACH_WIN_1V1","name":"Smells like Victory","desc":"Win 1 PVP Duel","pct":21.0},{"apiName":"ACH_GM_LEVEL_5","name":"Warming up!","desc":"Reach Gamemode Level 5","pct":12.6},{"apiName":"ACH_OPPONENT_WEAPON_KILL","name":"Double-edged Sword","desc":"Kill opponent with their own weapon in 1v1","pct":7.4},{"apiName":"ACH_KILL_100_PLAYERS","name":"Survival of the Fittest","desc":"Kill 100 Players Character (Any Character)","pct":7.3},{"apiName":"ACH_CARGAL_KILNOR_FRATRICIDE","name":"You were like a brother to me!","desc":"Have Cargal kill Kilnor (or the opposite)","pct":5.2},{"apiName":"ACH_ALL_CAIRNS","name":"Talem's Secret","desc":"Open all cairns with one character","pct":4.9},{"apiName":"ACH_BECOME_DISCIPLE","name":"Black Belt","desc":"Become a disciple of your school","pct":3.7},{"apiName":"ACH_UNLOCK_CALBOT","name":"Adding insult to injury","desc":"Unlock Calbot","pct":3.7},{"apiName":"ACH_CREATE_SCHOOL","name":"Student becomes Teacher","desc":"Create a school","pct":2.2},{"apiName":"ACH_KILL_ALL_BOSSES_LAST_LEVEL","name":"Worthy Opponents","desc":"Kill all bosses in their last level with one character","pct":2.1},{"apiName":"ACH_GM_LEVEL_100","name":"Getting serious","desc":"Reach Gamemode Level 100","pct":2.0},{"apiName":"ACH_UNLOCK_ALL_FIGHTING_STYLES","name":"Master of Styles","desc":"Unlock all fighting styles with one character","pct":1.9},{"apiName":"ACH_MASTER_ALL_ATTACKS","name":"The Grandmaster","desc":"Master all attacks with one character","pct":1.1}],"metrics":{"launchPeakAllTime":18921,"launchPeakMonth":745.38,"firstFullMonthAvg":1685.03,"firstFullMonthLabel":"Sep 2017","secondMonthAvg":190.3,"launchDrop1":-88.7,"decayMonthlyPct":-1.64,"decayAnnualPct":-18.0,"halfLifeMonths":42.0,"cagr2018to2025":-21.0,"y2022Avg":65.81,"y2026Avg":24.78,"y2025Avg":29.82,"y2018Avg":155.19,"saleUplift":{"cleanStartsN":59,"cleanAvgLiftMedian":1.04,"cleanAvgLiftMean":1.16,"cleanPeakLiftMedian":1.07,"cleanPeakLiftMean":1.42,"cleanGe125":18,"cleanGe15":14,"cleanPeakGe15":17,"cleanPeakGe2":13,"fullCleanN":57,"cleanNextMonthMedian":0.95,"clean3MonthMedian":0.92,"era90N":12,"era90AvgLiftMedian":1.15,"era90PeakLiftMedian":1.28,"era90NextMedian":0.83,"era90Ge15":4,"saleMonths2022":46,"nonSaleMonths2022":13,"medianSaleMonthAvg2022":34.8,"medianNonSaleMonthAvg2022":23.6,"medianSaleMonthPeak2022":101,"medianNonSaleMonthPeak2022":50},"correlations":{"all_2018_2026":{"n":107,"peakMaxCutR":0.03},"y2022_2026":{"n":59,"avgSaleDaysSpearman":0.49,"peakSaleDaysSpearman":0.51,"peakMaxCutR":0.3,"logPeakMaxCutR":0.56},"era90":{"n":24,"avgSaleDaysSpearman":0.73,"peakSaleDaysSpearman":0.62,"peakMaxCutR":0.78}},"achievementFunnel":{"firstStep":60.5,"absolver":29.9,"pvpWin":21.0,"hundredKills":7.3,"gm100":2.0,"masterAll":1.1,"finishOfStarters":49.4,"pvpOfAbsolvers":70.2,"masterOfStarters":1.8},"events":[{"ym":"2018-02","ids":[6],"cut":50,"avg":95.76,"peak":204,"baseAvg":181.2,"basePeak":571,"avgLift":0.528,"peakLift":0.357,"r1":0.795,"r3":1.239,"future":true},{"ym":"2018-05","ids":[7],"cut":50,"avg":118.61,"peak":474,"baseAvg":77.91,"basePeak":204,"avgLift":1.522,"peakLift":2.324,"r1":0.909,"r3":3.799,"future":true},{"ym":"2018-06","ids":[8],"cut":50,"avg":107.85,"peak":277,"baseAvg":77.91,"basePeak":219,"avgLift":1.384,"peakLift":1.265,"r1":1.065,"r3":2.057,"future":true},{"ym":"2018-08","ids":[9],"cut":50,"avg":450.6,"peak":3932,"baseAvg":114.86,"basePeak":277,"avgLift":3.923,"peakLift":14.195,"r1":0.492,"r3":0.176,"future":true},{"ym":"2018-09","ids":[10],"cut":50,"avg":221.88,"peak":1239,"baseAvg":114.86,"basePeak":277,"avgLift":1.932,"peakLift":4.473,"r1":1.044,"r3":0.481,"future":true},{"ym":"2018-10","ids":[11],"cut":60,"avg":231.6,"peak":946,"baseAvg":221.88,"basePeak":1239,"avgLift":1.044,"peakLift":0.764,"r1":0.342,"r3":0.334,"future":true},{"ym":"2018-11","ids":[12],"cut":60,"avg":79.12,"peak":168,"baseAvg":231.6,"basePeak":1239,"avgLift":0.342,"peakLift":0.136,"r1":1.35,"r3":1.508,"future":true},{"ym":"2018-12","ids":[13,14],"cut":60,"avg":106.82,"peak":260,"baseAvg":221.88,"basePeak":946,"avgLift":0.481,"peakLift":0.275,"r1":0.725,"r3":1.158,"future":true},{"ym":"2019-02","ids":[15,16],"cut":75,"avg":119.34,"peak":596,"baseAvg":79.12,"basePeak":168,"avgLift":1.508,"peakLift":3.548,"r1":1.037,"r3":0.851,"future":true},{"ym":"2019-05","ids":[17],"cut":75,"avg":101.5,"peak":364,"baseAvg":119.34,"basePeak":328,"avgLift":0.851,"peakLift":1.11,"r1":0.741,"r3":0.873,"future":true},{"ym":"2019-06","ids":[18,19],"cut":75,"avg":75.23,"peak":163,"baseAvg":101.5,"basePeak":328,"avgLift":0.741,"peakLift":0.497,"r1":0.88,"r3":1.77,"future":true},{"ym":"2019-08","ids":[20],"cut":75,"avg":88.57,"peak":718,"baseAvg":75.23,"basePeak":163,"avgLift":1.177,"peakLift":4.405,"r1":1.503,"r3":0.613,"future":true},{"ym":"2019-10","ids":[21],"cut":75,"avg":40.14,"peak":89,"baseAvg":88.57,"basePeak":718,"avgLift":0.453,"peakLift":0.124,"r1":1.352,"r3":1.186,"future":true},{"ym":"2019-11","ids":[22,23],"cut":75,"avg":54.25,"peak":119,"baseAvg":88.57,"basePeak":718,"avgLift":0.613,"peakLift":0.166,"r1":1.092,"r3":0.771,"future":true},{"ym":"2019-12","ids":[24],"cut":75,"avg":59.26,"peak":124,"baseAvg":54.25,"basePeak":119,"avgLift":1.092,"peakLift":1.042,"r1":0.803,"r3":0.722,"future":true},{"ym":"2020-01","ids":[25],"cut":75,"avg":47.6,"peak":120,"baseAvg":54.25,"basePeak":119,"avgLift":0.877,"peakLift":1.008,"r1":0.878,"r3":4.323,"future":true},{"ym":"2020-04","ids":[26],"cut":75,"avg":205.79,"peak":1398,"baseAvg":42.8,"basePeak":86,"avgLift":4.808,"peakLift":16.256,"r1":0.303,"r3":0.308,"future":true},{"ym":"2020-06","ids":[27],"cut":75,"avg":54.29,"peak":126,"baseAvg":62.38,"basePeak":124,"avgLift":0.87,"peakLift":1.016,"r1":1.166,"r3":0.962,"future":true},{"ym":"2020-10","ids":[28],"cut":75,"avg":56.48,"peak":130,"baseAvg":56.85,"basePeak":134,"avgLift":0.993,"peakLift":0.97,"r1":1.697,"r3":1.084,"future":true},{"ym":"2020-11","ids":[29,30],"cut":75,"avg":95.82,"peak":331,"baseAvg":56.48,"basePeak":130,"avgLift":1.697,"peakLift":2.546,"r1":0.64,"r3":0.788,"future":true},{"ym":"2020-12","ids":[31],"cut":75,"avg":61.3,"peak":176,"baseAvg":56.48,"basePeak":130,"avgLift":1.085,"peakLift":1.354,"r1":0.999,"r3":1.417,"future":true},{"ym":"2021-02","ids":[32],"cut":75,"avg":75.47,"peak":150,"baseAvg":61.3,"basePeak":176,"avgLift":1.231,"peakLift":0.852,"r1":1.151,"r3":2.358,"future":true},{"ym":"2021-05","ids":[33,34],"cut":80,"avg":177.97,"peak":618,"baseAvg":75.47,"basePeak":150,"avgLift":2.358,"peakLift":4.12,"r1":0.464,"r3":0.281,"future":true},{"ym":"2021-06","ids":[35],"cut":75,"avg":82.54,"peak":193,"baseAvg":86.84,"basePeak":155,"avgLift":0.95,"peakLift":1.245,"r1":0.862,"r3":0.646,"future":true},{"ym":"2021-10","ids":[36],"cut":80,"avg":56.28,"peak":257,"baseAvg":53.34,"basePeak":89,"avgLift":1.055,"peakLift":2.888,"r1":1.391,"r3":1.83,"future":true},{"ym":"2021-11","ids":[37],"cut":80,"avg":78.27,"peak":196,"baseAvg":53.34,"basePeak":89,"avgLift":1.467,"peakLift":2.202,"r1":1.111,"r3":2.575,"future":true},{"ym":"2021-12","ids":[38],"cut":80,"avg":86.98,"peak":248,"baseAvg":56.28,"basePeak":196,"avgLift":1.545,"peakLift":1.265,"r1":1.184,"r3":0.579,"future":true},{"ym":"2022-01","ids":[39],"cut":80,"avg":102.97,"peak":249,"baseAvg":78.27,"basePeak":248,"avgLift":1.316,"peakLift":1.004,"r1":1.958,"r3":0.392,"future":true},{"ym":"2022-02","ids":[40],"cut":80,"avg":201.57,"peak":614,"baseAvg":86.98,"basePeak":248,"avgLift":2.317,"peakLift":2.476,"r1":0.25,"r3":0.496,"future":true},{"ym":"2022-05","ids":[41],"cut":80,"avg":100.03,"peak":364,"baseAvg":50.4,"basePeak":110,"avgLift":1.985,"peakLift":3.309,"r1":0.446,"r3":0.382,"future":true},{"ym":"2022-06","ids":[42],"cut":80,"avg":44.59,"peak":106,"baseAvg":50.4,"basePeak":110,"avgLift":0.885,"peakLift":0.964,"r1":1.081,"r3":1.219,"future":true},{"ym":"2022-08","ids":[43],"cut":80,"avg":38.22,"peak":118,"baseAvg":48.21,"basePeak":109,"avgLift":0.793,"peakLift":1.083,"r1":1.422,"r3":0.937,"future":true},{"ym":"2022-11","ids":[44],"cut":80,"avg":35.81,"peak":94,"baseAvg":38.22,"basePeak":118,"avgLift":0.937,"peakLift":0.797,"r1":1.136,"r3":1.034,"future":true},{"ym":"2022-12","ids":[45],"cut":80,"avg":40.68,"peak":100,"baseAvg":35.81,"basePeak":94,"avgLift":1.136,"peakLift":1.064,"r1":1.611,"r3":0.927,"future":true},{"ym":"2023-01","ids":[46],"cut":80,"avg":65.55,"peak":158,"baseAvg":35.81,"basePeak":94,"avgLift":1.83,"peakLift":1.681,"r1":0.565,"r3":0.572,"future":true},{"ym":"2023-03","ids":[47],"cut":80,"avg":37.72,"peak":85,"baseAvg":40.68,"basePeak":100,"avgLift":0.927,"peakLift":0.85,"r1":0.994,"r3":0.721,"future":true},{"ym":"2023-04","ids":[48],"cut":80,"avg":37.51,"peak":126,"baseAvg":37.72,"basePeak":85,"avgLift":0.994,"peakLift":1.482,"r1":1.121,"r3":1.061,"future":true},{"ym":"2023-06","ids":[49],"cut":80,"avg":27.21,"peak":75,"baseAvg":37.72,"basePeak":111,"avgLift":0.721,"peakLift":0.676,"r1":1.462,"r3":0.922,"future":true},{"ym":"2023-09","ids":[50],"cut":80,"avg":25.08,"peak":95,"baseAvg":27.21,"basePeak":75,"avgLift":0.922,"peakLift":1.267,"r1":1.33,"r3":1.419,"future":true},{"ym":"2023-11","ids":[51],"cut":80,"avg":29.33,"peak":80,"baseAvg":25.08,"basePeak":95,"avgLift":1.169,"peakLift":0.842,"r1":1.213,"r3":1.186,"future":true},{"ym":"2023-12","ids":[52],"cut":80,"avg":35.59,"peak":102,"baseAvg":29.33,"basePeak":95,"avgLift":1.213,"peakLift":1.074,"r1":0.979,"r3":0.857,"future":true},{"ym":"2024-02","ids":[53],"cut":80,"avg":34.78,"peak":99,"baseAvg":34.84,"basePeak":85,"avgLift":0.998,"peakLift":1.165,"r1":0.877,"r3":0.964,"future":true},{"ym":"2024-03","ids":[54],"cut":80,"avg":30.5,"peak":84,"baseAvg":34.84,"basePeak":99,"avgLift":0.875,"peakLift":0.848,"r1":0.833,"r3":0.748,"future":true},{"ym":"2024-05","ids":[55],"cut":80,"avg":33.53,"peak":120,"baseAvg":30.5,"basePeak":84,"avgLift":1.099,"peakLift":1.429,"r1":0.681,"r3":1.022,"future":true},{"ym":"2024-06","ids":[56],"cut":80,"avg":22.82,"peak":73,"baseAvg":30.5,"basePeak":84,"avgLift":0.748,"peakLift":0.869,"r1":1.885,"r3":1.428,"future":true},{"ym":"2024-07","ids":[57],"cut":80,"avg":43.02,"peak":121,"baseAvg":25.41,"basePeak":73,"avgLift":1.693,"peakLift":1.658,"r1":0.797,"r3":0.663,"future":true},{"ym":"2024-08","ids":[58],"cut":80,"avg":34.28,"peak":101,"baseAvg":33.53,"basePeak":120,"avgLift":1.022,"peakLift":0.842,"r1":0.95,"r3":0.897,"future":true},{"ym":"2024-10","ids":[59,60],"cut":80,"avg":28.52,"peak":88,"baseAvg":34.28,"basePeak":116,"avgLift":0.832,"peakLift":0.759,"r1":1.078,"r3":1.447,"future":true},{"ym":"2024-11","ids":[61],"cut":80,"avg":30.74,"peak":83,"baseAvg":32.58,"basePeak":101,"avgLift":0.944,"peakLift":0.822,"r1":1.614,"r3":1.104,"future":true},{"ym":"2024-12","ids":[62],"cut":90,"avg":49.61,"peak":111,"baseAvg":30.74,"basePeak":88,"avgLift":1.614,"peakLift":1.261,"r1":0.832,"r3":0.74,"future":true},{"ym":"2025-01","ids":[63],"cut":90,"avg":41.26,"peak":135,"baseAvg":30.74,"basePeak":88,"avgLift":1.342,"peakLift":1.534,"r1":0.823,"r3":0.587,"future":true},{"ym":"2025-03","ids":[64],"cut":90,"avg":36.71,"peak":98,"baseAvg":41.26,"basePeak":119,"avgLift":0.89,"peakLift":0.824,"r1":0.66,"r3":1.149,"future":true},{"ym":"2025-06","ids":[65],"cut":90,"avg":42.17,"peak":132,"baseAvg":24.22,"basePeak":63,"avgLift":1.741,"peakLift":2.095,"r1":0.927,"r3":0.701,"future":true},{"ym":"2025-09","ids":[66,67],"cut":90,"avg":29.55,"peak":107,"baseAvg":39.11,"basePeak":101,"avgLift":0.756,"peakLift":1.059,"r1":0.786,"r3":0.815,"future":true},{"ym":"2025-12","ids":[68],"cut":90,"avg":24.07,"peak":65,"baseAvg":23.24,"basePeak":87,"avgLift":1.036,"peakLift":0.747,"r1":0.918,"r3":0.878,"future":true},{"ym":"2026-02","ids":[69],"cut":90,"avg":27.16,"peak":84,"baseAvg":22.09,"basePeak":65,"avgLift":1.23,"peakLift":1.292,"r1":0.778,"r3":0.613,"future":true},{"ym":"2026-03","ids":[70],"cut":90,"avg":21.14,"peak":65,"baseAvg":24.07,"basePeak":72,"avgLift":0.878,"peakLift":0.903,"r1":0.879,"r3":1.696,"future":true},{"ym":"2026-06","ids":[71],"cut":90,"avg":35.86,"peak":108,"baseAvg":18.58,"basePeak":42,"avgLift":1.93,"peakLift":2.571,"r1":0.875,"r3":0.754,"future":true},{"ym":"2026-07","ids":[72],"cut":80,"avg":31.39,"peak":95,"baseAvg":18.58,"basePeak":42,"avgLift":1.689,"peakLift":2.262,"r1":0.531,"r3":0.868,"future":true},{"ym":"2026-09","ids":[73],"cut":90,"avg":27.05,"peak":80,"baseAvg":31.39,"basePeak":95,"avgLift":0.862,"peakLift":0.842,"r1":1.008,"r3":null,"future":false},{"ym":"2026-11","ids":[74],"cut":90,"avg":28.74,"peak":142,"baseAvg":27.05,"basePeak":80,"avgLift":1.062,"peakLift":1.775,"r1":null,"r3":null,"future":false}]}}};
@@ -1913,6 +2204,161 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
   var SVG_EXT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5H3a1 1 0 0 0-1 1V13a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1V9.5"/><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5"/></svg>';
   var SVG_RIGHT = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
   var SVG_CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg>';
+  var SVG_CAL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1.7"/><path d="M5.2 1.8v3M10.8 1.8v3M2.2 6.6h11.6"/></svg>';
+  var HAT_SVG = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.2 2.4 5 15.1h10.4L10.2 2.4Z" fill="#f3d28f" stroke="#4a1737" stroke-width="1.25" stroke-linejoin="round"/><path d="M8.4 7.2 12.3 8.8M7.1 10.2 13.2 12.6" stroke="#c44831" stroke-width="1.6" stroke-linecap="round"/><circle cx="10.2" cy="2.2" r="1.75" fill="#ff8c5a" stroke="#4a1737" stroke-width=".95"/><rect x="4" y="14.7" width="12.2" height="2.4" rx="1.2" fill="#e9cc93" stroke="#4a1737" stroke-width="1"/></svg>';
+
+  /* ------------------------------------------------------------------ *
+   *  Birthday helpers & 2027 forecast data
+   * ------------------------------------------------------------------ */
+  var RELEASE_YEAR = 2017;
+  var BIRTHDAY_SUFFIX = "-08-29";
+
+  function ordinal(n) {
+    n = Number(n);
+    var mod100 = n % 100;
+    if (mod100 >= 11 && mod100 <= 13) { return n + "th"; }
+    return n + ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+  }
+  function birthdayYearFor(key) {
+    return key && key.slice(4) === BIRTHDAY_SUFFIX ? Number(key.slice(0, 4)) : 0;
+  }
+  function isBirthdayKey(key) { return !!birthdayYearFor(key); }
+  function birthdayHatHtml(year) {
+    return '<span class="bday-hat" aria-hidden="true">' + HAT_SVG + '</span>' + (year === 2027 ? '<span class="bday-ten" aria-hidden="true">10</span>' : "");
+  }
+  function birthdayTitleShort(year) {
+    if (year === 2017) { return "Release day · Aug 29, 2017"; }
+    if (year === 2027) { return "10th birthday · Aug 29, 2027"; }
+    return ordinal(year - RELEASE_YEAR) + " birthday · Aug 29, " + year;
+  }
+  function birthdayYearCovered(p) {
+    var s = p.start.slice(0, 10);
+    var e = p.end ? p.end.slice(0, 10) : meta.snapshotDate;
+    for (var y = RELEASE_YEAR; y <= 2027; y++) {
+      var k = y + BIRTHDAY_SUFFIX;
+      if (k >= s && k <= e) { return y; }
+    }
+    return 0;
+  }
+
+  // 2027 forecast windows. All windows are unofficial; each date key maps to one
+  // forecast object and is never laid over a recorded sale (Jan 1-4, 2027 is real).
+  var FORECASTS = [
+    {
+      id: "postwinter", kind: "postwinter", kindLabel: "Absolver rhythm",
+      title: "Late-winter sale window", start: "2027-01-29", end: "2027-02-08",
+      datesLabel: "Jan 29 – Feb 8, 2027", confidence: "medium-high", confidenceLabel: "Medium-high",
+      cut: 90, price: 299, lengthLabel: "likely ~7 days", statusLabel: "Modelled window · not announced",
+      blurb: "Nine winters, nine follow-up sales — the next discount has landed 12–42 days after every Winter Sale.",
+      body: "Every previous Steam Winter Sale (2017–2026) was followed by another Absolver discount 12–42 days after the Winter Sale ended. In the 90%-off era the follow-up began on Jan 27, 2025 and Feb 9, 2026, each running seven days at $2.99. This window centres on early February.",
+      evidence: [
+        "9 of 9 prior Winter Sales were followed by another Absolver sale 12–42 days later (median gap about 32 days).",
+        "90%-era pattern: #63 ran Jan 27 – Feb 3, 2025 (7.00 days, −90%) and #69 ran Feb 9–16, 2026 (7.01 days, −90%).",
+        "No Valve seasonal event is needed for this pattern; it is Absolver's own post-Winter rhythm."
+      ],
+      sourceLabel: "Browse all 75 recorded periods in the ledger", sourceHref: "#ledger"
+    },
+    {
+      id: "spring", kind: "seasonal", kindLabel: "Valve seasonal",
+      title: "Steam Spring Sale", start: "2027-03-18", end: "2027-03-25",
+      datesLabel: "Mar 18–25, 2027", confidence: "high", confidenceLabel: "High",
+      cut: 90, price: 299, lengthLabel: "~7 days", statusLabel: "Official Steam dates · participation forecast",
+      blurb: "Valve has dated the 2027 Spring Sale; Absolver has joined each of the last four Spring Sales.",
+      body: "Valve's Steamworks calendar lists the 2027 Steam Spring Sale for March 18–25. Absolver joined the last four Spring Sales (2023–2026), and the last two were seven-day −90% offers at $2.99. A start a few days before the official launch is possible: the 2025 sale began on March 10 and ran through the Spring Sale window.",
+      evidence: [
+        "Valve's Steamworks upcoming-events calendar lists the Spring Sale for Mar 18–25, 2027.",
+        "Absolver joined the last four Spring Sales: Mar 16–23, 2023; Mar 14–21, 2024; Mar 10–20, 2025; Mar 19–26, 2026.",
+        "The last two Spring discounts were −90% at $2.99 for 10.01 and 7.00 days."
+      ],
+      sourceLabel: "Valve Steamworks · upcoming events", sourceHref: "https://partner.steamgames.com/doc/marketing/upcoming_events?l=english"
+    },
+    {
+      id: "devolver", kind: "publisher", kindLabel: "Devolver Digital",
+      title: "Devolver Publisher Sale (modelled)", start: "2027-06-10", end: "2027-06-23",
+      datesLabel: "Jun 10–23, 2027", confidence: "low-medium", confidenceLabel: "Low-medium",
+      cut: 90, price: 299, lengthLabel: "~14 days", statusLabel: "Date not announced · modelled window",
+      blurb: "Absolver joined all three dated Devolver publisher sales on day one. If 2027 repeats 2026's June slot, expect two weeks at −90%.",
+      body: "Devolver Digital's Steam publisher sales moved from May 2024 (its 15th anniversary) to September 2025 and June 11–25 in 2026. Absolver went on sale on day one each time. The 2026 Devolver sale ran 14 days right up to Steam's Summer Sale; this forecast assumes a similar mid-June 2027 slot. Devolver has not announced 2027 dates and could choose May, September or October instead.",
+      evidence: [
+        "2024: 15th Anniversary Steam Publisher Sale, May 16–23 — Absolver #55 ran May 16–23 (7.00 days, −80%).",
+        "2025: Publisher Sale, Sep 18–25 — Absolver #66 ran Sep 18–25 (7.00 days, −90%).",
+        "2026: Publisher Sale, Jun 11–25 — Absolver #71 began Jun 11 and ran 28 days at −90%, straight through Steam's Summer Sale.",
+        "Devolver also ran an Autumn Sale from Oct 1, 2026 alongside Valve's Autumn Sale; Absolver's #73 ended with it on Oct 8."
+      ],
+      sourceLabel: "Devolver Digital · 15th Anniversary Steam Sale", sourceHref: "https://devolverdigital.com/propaganda/devolvers-15th-anniversary-steam-publisher-sale"
+    },
+    {
+      id: "summer", kind: "seasonal", kindLabel: "Valve seasonal",
+      title: "Steam Summer Sale", start: "2027-06-24", end: "2027-07-08",
+      datesLabel: "Jun 24 – Jul 8, 2027", confidence: "high", confidenceLabel: "High",
+      cut: 90, price: 299, lengthLabel: "~14–28 days", statusLabel: "Official Steam dates · participation forecast",
+      blurb: "Valve lists Jun 24 – Jul 8. If the June Devolver sale repeats, Absolver could stay on sale for four straight weeks.",
+      body: "Valve's 2027 calendar lists the Steam Summer Sale for June 24 – July 8. Absolver has had a June or early-July sale every year since 2018, and the last two ran 21 and 28 days at −90%. In 2026 the 28-day run began with Devolver's publisher sale on June 11 and continued straight through the Steam Summer Sale; if that alignment repeats, the Devolver and Summer forecast windows join into one continuous summer run.",
+      evidence: [
+        "Valve's Steamworks upcoming-events calendar lists the Summer Sale for Jun 24 – Jul 8, 2027.",
+        "Absolver had a June/early-July sale every year from 2018 to 2026; the last two ran Jun 19 – Jul 10, 2025 (20.81 days) and Jun 11 – Jul 9, 2026 (28.00 days).",
+        "A sale that started several days before the official Summer Sale start is normal — in 2026 it began two weeks earlier, with Devolver."
+      ],
+      sourceLabel: "Valve Steamworks · upcoming events", sourceHref: "https://partner.steamgames.com/doc/marketing/upcoming_events?l=english"
+    },
+    {
+      id: "anniversary", kind: "anniversary", kindLabel: "10th anniversary",
+      title: "10th-anniversary sale watch", start: "2027-08-26", end: "2027-09-02",
+      datesLabel: "Aug 26 – Sep 2, 2027", confidence: "speculative", confidenceLabel: "Speculative",
+      cut: 90, price: 299, lengthLabel: "~7 days", statusLabel: "Speculative watch window · nothing announced",
+      blurb: "A milestone birthday on Aug 29, 2027 makes an anniversary sale plausible — but recent anniversaries have been hit and miss.",
+      body: "Absolver has run anniversary-timed discounts before: in 2019 the sale started on its Aug 29 anniversary, in 2022 it started on Aug 29 again, and in 2024 a seven-day sale ran Aug 26 – Sep 2 across its birthday. It skipped anniversary sales in 2020, 2021, 2023, 2025 and 2026, so this is not a base-case certainty. The 10th anniversary on Aug 29, 2027 is a bigger marketing hook — shown here as a speculative watch window, not an announced sale.",
+      evidence: [
+        "2019: #20 began Aug 29 (the 2nd anniversary), 7.01 days at −75%.",
+        "2022: #43 began Aug 29 (the 5th anniversary), 7.01 days at −80%.",
+        "2024: #58 ran Aug 26 – Sep 2, 7.00 days at −80%, covering the 7th anniversary.",
+        "2020, 2021, 2023, 2025 and 2026 had no late-August/anniversary sale — and nothing for 2027 has been announced."
+      ],
+      sourceLabel: "Absolver on Steam", sourceHref: meta.steamUrl
+    },
+    {
+      id: "autumn", kind: "seasonal", kindLabel: "Valve seasonal",
+      title: "Steam Autumn Sale (modelled)", start: "2027-10-01", end: "2027-10-08",
+      datesLabel: "Oct 1–8, 2027", confidence: "low-medium", confidenceLabel: "Low-medium",
+      cut: 90, price: 299, lengthLabel: "~7–8 days", statusLabel: "2027 dates not announced · modelled window",
+      blurb: "Valve has moved its Autumn Sale to early October; Absolver has been discounted every autumn.",
+      body: "Valve has not yet published 2027 Autumn Sale dates. Its last two ran Sep 29 – Oct 6, 2025 and Oct 1–8, 2026. Absolver has gone on sale every autumn and its 17-day 2026 run ended with the Autumn Sale on Oct 8; Devolver also ran an Autumn Sale from Oct 1, 2026. This window models an early-October repeat.",
+      evidence: [
+        "Valve's Steamworks calendar listed the 2027 Autumn Sale as TBA when checked on Dec 18, 2026.",
+        "The last two Steam Autumn Sales ran Sep 29 – Oct 6, 2025 and Oct 1–8, 2026.",
+        "Absolver was on sale in autumn every year 2017–2026; in 2026 period #73 (Sep 21 – Oct 8, −90%) ended with the Autumn Sale.",
+        "Devolver Digital ran its own Autumn Sale from Oct 1, 2026, alongside Valve's."
+      ],
+      sourceLabel: "Valve Steamworks · upcoming events", sourceHref: "https://partner.steamgames.com/doc/marketing/upcoming_events?l=english"
+    },
+    {
+      id: "winter", kind: "seasonal", kindLabel: "Valve seasonal",
+      title: "Steam Winter Sale (modelled)", start: "2027-12-16", end: "2027-12-31",
+      datesLabel: "Dec 16–31, 2027 · likely continues into Jan 2028", confidence: "medium", confidenceLabel: "Medium",
+      cut: 90, price: 299, lengthLabel: "~2–3 weeks total", statusLabel: "2027 dates not announced · modelled opening window",
+      blurb: "Ten Decembers, ten sales. Valve hasn't dated Winter 2027 yet; mid-December is the likely opening, with more days spilling into January 2028.",
+      body: "Absolver has been discounted in every December from 2017 to 2026, and its recent Winter Sales have run 18–21 days from mid-December into early January. Valve has not yet announced Winter Sale 2027 dates; the dashed cells cover Dec 16–31 as the likely opening stretch. This calendar ends on Dec 31, so the likely early-January 2028 tail is not shown.",
+      evidence: [
+        "December is Absolver's only 10-for-10 month: a sale started in every December from 2017 through 2026.",
+        "Recent Winter Sales: #62 ran Dec 12, 2024 – Jan 2, 2025 (21.00 days); #68 ran Dec 18, 2025 – Jan 5, 2026 (17.97 days); #75 runs Dec 17, 2026 – Jan 4, 2027 (17.92 days) — all at −90%.",
+        "Valve had not yet published Winter Sale 2027 dates when checked on Dec 18, 2026; recent Winter Sales opened around Dec 17–19."
+      ],
+      sourceLabel: "Valve Steamworks · upcoming events", sourceHref: "https://partner.steamgames.com/doc/marketing/upcoming_events?l=english"
+    }
+  ];
+  var forecastById = {};
+  var forecastByDate = new Map();
+  var forecastIndexById = {};
+  FORECASTS.forEach(function (f, idx) {
+    forecastById[f.id] = f;
+    forecastIndexById[f.id] = idx;
+    var key = f.start, guard = 0;
+    while (key <= f.end && guard < 400) {
+      forecastByDate.set(key, f);
+      key = addDays(key, 1);
+      guard++;
+    }
+  });
 
   var dtfDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   var dtfDateNoYear = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
@@ -1983,6 +2429,8 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
         ' <span class="legend-price">' + TIER_PRICE[c] + '</span></span>';
     }).join("") +
     '<span class="legend-item"><i class="swatch swatch-now" aria-hidden="true"></i>Ongoing sale</span>' +
+    '<span class="legend-item legend-birthday-item"><i class="swatch swatch-hat" aria-hidden="true">' + HAT_SVG + '</i>Birthday <span class="legend-price">Aug 29 · 10th in 2027</span></span>' +
+    '<span class="legend-item legend-forecast-item"><i class="swatch swatch-forecast" aria-hidden="true"></i>2027 forecast <span class="legend-price">unofficial</span></span>' +
     '<span class="legend-item"><i class="swatch swatch-today" aria-hidden="true"></i>Today</span>';
 
   var ladderEl = $("#ladder");
@@ -2021,6 +2469,7 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
   var calendarRoot = $("#calendarRoot");
   var yearNav = $("#yearNav");
   var todayKey = localTodayKey();
+  var forecastOn = true;
 
   yearNav.innerHTML = years.map(function (y) {
     return '<a class="year-chip" href="#year-' + y.year + '" data-year="' + y.year + '">' +
@@ -2043,17 +2492,70 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
       '<span class="ys-sep">·</span>' + (min === 90 ? "at −90% off" : "at least −" + min + "% off");
   }
 
+  function yearTaglineText(y) {
+    if (y.year === 2027) {
+      return y.periods + ' ' + (y.periods === 1 ? "period" : "periods") + ' active · ' + y.calendarDays + ' days recorded · 10th birthday · Aug 29';
+    }
+    return y.periods + ' ' + (y.periods === 1 ? "period" : "periods") + ' active · ' + y.calendarDays + ' ' + (y.calendarDays === 1 ? "day" : "days") + ' shaded';
+  }
+  function saleCellHtml(key, d, y, m, p) {
+    var bYear = birthdayYearFor(key);
+    var cls = "day is-sale tier-" + p.cut + (p.type === "preorder" ? " is-preorder" : "") +
+      (p.type === "ongoing" ? " is-ongoing" : "") +
+      (bYear ? " is-birthday" + (bYear === 2027 ? " is-birthday-10" : "") : "") +
+      (key === todayKey ? " is-today" : "");
+    var aria = MONTHS[m] + " " + d + ", " + y.year + ": " + fmtCut(p.cut) + " off at " + fmtMoney(p.price) +
+      (p.type === "ongoing" ? ", ongoing sale" : p.type === "preorder" ? ", pre-order offer" : ", sale period " + p.id) +
+      (bYear ? (bYear === 2017 ? ", Absolver's release day" : ", Absolver's " + ordinal(bYear - RELEASE_YEAR) + " birthday") : "") +
+      ". Open details.";
+    return '<button type="button" class="' + cls + '" data-sale-id="' + p.id + '" data-date="' + key + '" data-cut="' + p.cut +
+      '" data-year="' + y.year + '" data-month="' + (m + 1) + '" aria-label="' + escHtml(aria) + '">' + d + (bYear ? birthdayHatHtml(bYear) : "") + '</button>';
+  }
+  function birthdayButtonHtml(key, d, year) {
+    var cls = "day is-birthday" + (year === 2027 ? " is-birthday-10" : "") + (key === todayKey ? " is-today" : "");
+    var label = year === 2017 ? "Absolver's release day" : "Absolver's " + ordinal(year - RELEASE_YEAR) + " birthday";
+    var aria = "August 29, " + year + ": " + label + (year === 2027 ? " — the 10th anniversary" : "") + ". Open birthday note.";
+    return '<button type="button" class="' + cls + '" data-birthday="' + year + '" data-date="' + key + '" aria-label="' + escHtml(aria) + '">' + d + birthdayHatHtml(year) + '</button>';
+  }
+  function forecastCellHtml(key, fc) {
+    var parts = key.split("-");
+    var yr = Number(parts[0]), mo = Number(parts[1]), d = Number(parts[2]);
+    var bday = isBirthdayKey(key);
+    var cls = "day is-forecast fc-" + fc.kind + (bday ? " is-birthday is-birthday-10" : "") + (key === todayKey ? " is-today" : "");
+    var aria = MONTHS[mo - 1] + " " + d + ", " + yr + ": forecast — " + fc.title + " window, expected " + fmtCut(fc.cut) + " off at " + fmtMoney(fc.price) +
+      ", " + fc.confidenceLabel + " confidence, unofficial" + (bday ? ", Absolver's 10th birthday" : "") + ". Open forecast details.";
+    return '<button type="button" class="' + cls + '" data-forecast-id="' + fc.id + '" data-date="' + key + '" aria-label="' + escHtml(aria) + '">' + d + (bday ? birthdayHatHtml(yr) : "") + '</button>';
+  }
+  function forecastOffHtml(key) {
+    var parts = key.split("-");
+    var yr = Number(parts[0]), mo = Number(parts[1]), d = Number(parts[2]);
+    if (isBirthdayKey(key)) { return birthdayButtonHtml(key, d, yr); }
+    return '<span class="day' + (key === todayKey ? " is-today" : "") + '" data-date="' + key + '" data-fc-slot="1" aria-hidden="true">' + d + '</span>';
+  }
+  function dayCellHtml(key, d, y, m) {
+    var pid = dayMap.get(key);
+    if (pid != null) { return saleCellHtml(key, d, y, m, byId.get(pid)); }
+    if (forecastByDate.has(key)) { return forecastOffHtml(key); }
+    var bYear = birthdayYearFor(key);
+    if (bYear) { return birthdayButtonHtml(key, d, y.year); }
+    return '<span class="day' + (key === todayKey ? " is-today" : "") + '" aria-hidden="true">' + d + '</span>';
+  }
+
   var html = "";
   years.forEach(function (y) {
     html += '<section class="year-block" id="year-' + y.year + '" data-year="' + y.year + '" aria-labelledby="year-toggle-' + y.year + '">';
     html += '<h3 class="year-head"><button type="button" class="year-toggle" id="year-toggle-' + y.year + '" aria-expanded="false" aria-controls="year-body-' + y.year + '">' +
       '<span class="year-title-wrap"><span class="year-num">' + y.year + '</span>' +
-      '<span class="year-tagline">' + y.periods + ' ' + (y.periods === 1 ? "period" : "periods") + ' active · ' + y.calendarDays + ' ' + (y.calendarDays === 1 ? "day" : "days") + ' shaded</span></span>' +
+      '<span class="year-tagline">' + yearTaglineText(y) + '</span></span>' +
       '<span class="year-summary">' + buildYearSummary(y, 0, y.periods, y.calendarDays) + '</span>' +
       '<span class="year-chevron" aria-hidden="true">' + SVG_CHEV + '</span>' +
       '<span class="sr-only year-toggle-hint"> — show months</span>' +
       '</button></h3>';
     html += '<div class="year-body" id="year-body-' + y.year + '" role="region" aria-labelledby="year-toggle-' + y.year + '" hidden>';
+    if (y.year === 2027) {
+      html += '<div class="year-fc-note" id="yearFcNote"><span class="yfn-badge"><i class="swatch swatch-forecast" aria-hidden="true"></i>Forecast on</span>' +
+        '<span class="yfn-text">Dashed cells in 2027 are <strong>unofficial predictions</strong>, not recorded sales — click one for the reasoning. The hat on Aug 29 marks Absolver\'s <strong>10th anniversary</strong>; Jan 1–4 are the real tail of the Winter Sale.</span></div>';
+    }
     html += '<div class="months-grid">';
     for (var m = 0; m < 12; m++) {
       var monthNum = m + 1;
@@ -2068,19 +2570,7 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
       for (var b = 0; b < firstDow; b++) { html += '<span class="day is-empty" aria-hidden="true"></span>'; }
       for (var d = 1; d <= dim; d++) {
         var key = y.year + "-" + pad2(monthNum) + "-" + pad2(d);
-        var pid = dayMap.get(key);
-        if (pid == null) {
-          html += '<span class="day' + (key === todayKey ? " is-today" : "") + '" aria-hidden="true">' + d + '</span>';
-        } else {
-          var p = byId.get(pid);
-          var cls = "day is-sale tier-" + p.cut + (p.type === "preorder" ? " is-preorder" : "") +
-            (p.type === "ongoing" ? " is-ongoing" : "") + (key === todayKey ? " is-today" : "");
-          var aria = MONTHS[m] + " " + d + ", " + y.year + ": " + fmtCut(p.cut) + " off at " + fmtMoney(p.price) +
-            (p.type === "ongoing" ? ", ongoing sale" : p.type === "preorder" ? ", pre-order offer" : ", sale period " + p.id) +
-            ". Open details.";
-          html += '<button type="button" class="' + cls + '" data-sale-id="' + p.id + '" data-date="' + key + '" data-cut="' + p.cut +
-            '" data-year="' + y.year + '" data-month="' + monthNum + '" aria-label="' + aria + '">' + d + '</button>';
-        }
+        html += dayCellHtml(key, d, y, m);
       }
       html += '</div></div>';
     }
@@ -2158,33 +2648,59 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
     tipEl.style.left = left + "px";
     tipEl.style.top = top + "px";
   }
+  function tipTarget(target) {
+    return target && target.closest ? target.closest(".day.is-sale, .day.is-forecast, button.day.is-birthday") : null;
+  }
   function showTip(btn) {
     if (!btn || btn.disabled || btn.classList.contains("is-dimmed") || window.innerWidth <= 560) { hideTip(); return; }
-    var p = byId.get(Number(btn.dataset.saleId));
-    if (!p) { return; }
-    tipEl.innerHTML = '<span class="tip-kicker">' + escHtml(kickerFor(p)) + '</span>' +
-      '<span class="tip-title">' + fmtCut(p.cut) + ' off · ' + fmtMoney(p.price) + '</span>' +
-      '<span class="tip-range">' + escHtml(shortRange(p)) + '</span>' +
-      '<span class="tip-hint">Click for details</span>';
+    var tipHtml = "";
+    if (btn.classList.contains("is-forecast")) {
+      var fc = forecastById[btn.dataset.forecastId];
+      if (!fc) { return; }
+      var fcBday = btn.dataset.date === "2027-08-29";
+      tipHtml = '<span class="tip-kicker">2027 forecast · ' + escHtml(fc.kindLabel) + (fcBday ? ' · 10th birthday' : '') + '</span>' +
+        '<span class="tip-title">' + escHtml(fc.title) + '</span>' +
+        '<span class="tip-range">' + escHtml(fc.datesLabel) + ' · expected ' + fmtCut(fc.cut) + ' (' + fmtMoney(fc.price) + ') · ' + escHtml(fc.confidenceLabel) + ' confidence</span>' +
+        '<span class="tip-hint">Unofficial forecast · click for reasoning</span>';
+    } else if (btn.classList.contains("is-sale")) {
+      var p = byId.get(Number(btn.dataset.saleId));
+      if (!p) { return; }
+      var bYear = birthdayYearFor(btn.dataset.date);
+      var kicker = kickerFor(p) + (bYear ? ' · ' + (bYear === 2017 ? 'release day' : ordinal(bYear - RELEASE_YEAR) + ' birthday') : '');
+      tipHtml = '<span class="tip-kicker">' + escHtml(kicker) + '</span>' +
+        '<span class="tip-title">' + fmtCut(p.cut) + ' off · ' + fmtMoney(p.price) + '</span>' +
+        '<span class="tip-range">' + escHtml(shortRange(p)) + '</span>' +
+        '<span class="tip-hint">Click for details</span>';
+    } else if (btn.classList.contains("is-birthday")) {
+      var yr = Number(btn.dataset.birthday);
+      var inForecast = yr === 2027 && forecastOn && forecastByDate.has(btn.dataset.date);
+      tipHtml = '<span class="tip-kicker">Absolver\'s birthday' + (yr === 2027 ? ' · 10th anniversary' : '') + '</span>' +
+        '<span class="tip-title">' + escHtml(birthdayTitleShort(yr)) + '</span>' +
+        '<span class="tip-range">' + (yr === 2017 ? 'Released Aug 29, 2017' : escHtml(ordinal(yr - RELEASE_YEAR) + ' birthday · released Aug 29, 2017 · ' + (inForecast ? 'inside a speculative forecast sale window' : 'no recorded sale that day'))) + '</span>' +
+        '<span class="tip-hint">Click for birthday note</span>';
+    } else {
+      return;
+    }
+    tipEl.innerHTML = tipHtml;
     tipEl.classList.add("is-visible");
     tipEl.setAttribute("aria-hidden", "false");
     tipVisible = true;
     positionTip(btn.getBoundingClientRect());
   }
   calendarRoot.addEventListener("mouseover", function (e) {
-    var btn = e.target.closest ? e.target.closest(".day.is-sale") : null;
+    var btn = tipTarget(e.target);
     if (btn) { showTip(btn); }
   });
   calendarRoot.addEventListener("mouseout", function (e) {
-    var btn = e.target.closest ? e.target.closest(".day.is-sale") : null;
+    var btn = tipTarget(e.target);
     if (btn && !(e.relatedTarget && btn.contains(e.relatedTarget))) { hideTip(); }
   });
   calendarRoot.addEventListener("focusin", function (e) {
-    var btn = e.target.closest ? e.target.closest(".day.is-sale") : null;
+    var btn = tipTarget(e.target);
     if (btn) { showTip(btn); }
   });
   calendarRoot.addEventListener("focusout", function (e) {
-    var btn = e.target.closest ? e.target.closest(".day.is-sale") : null;
+    var btn = tipTarget(e.target);
     if (btn) { hideTip(); }
   });
   window.addEventListener("scroll", hideTip, { passive: true });
@@ -2296,8 +2812,16 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
       Array.prototype.forEach.call(m.el.querySelectorAll(".day.is-sale"), function (b) {
         if (!b.classList.contains("is-dimmed")) { vis++; }
       });
-      m.countEl.textContent = vis ? vis + " " + (vis === 1 ? "day" : "days") : "—";
-      m.countEl.classList.toggle("is-zero", !vis);
+      var fcCount = m.el.querySelectorAll(".day.is-forecast").length;
+      var text, zero = false, fcOnly = false, mixed = false;
+      if (vis && fcCount) { text = vis + " + " + fcCount + " forecast"; mixed = true; }
+      else if (fcCount) { text = fcCount + " forecast"; fcOnly = true; }
+      else if (vis) { text = vis + " " + (vis === 1 ? "day" : "days"); }
+      else { text = "—"; zero = true; }
+      m.countEl.textContent = text;
+      m.countEl.classList.toggle("is-zero", zero);
+      m.countEl.classList.toggle("is-forecast-count", fcOnly);
+      m.countEl.classList.toggle("is-mixed-count", mixed);
     });
 
     yearBlocks.forEach(function (block) {
@@ -2305,7 +2829,11 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
       var d = perYear[y];
       block.classList.toggle("no-match", d.shown === 0);
       var sum = $(".year-summary", block);
-      if (sum && yearMeta[y]) { sum.innerHTML = buildYearSummary(yearMeta[y], min, d.shown, d.days); }
+      if (sum && yearMeta[y]) {
+        var sumHtml = buildYearSummary(yearMeta[y], min, d.shown, d.days);
+        if (y === 2027 && forecastOn) { sumHtml += '<span class="ys-sep">·</span><span class="ys-fc">+ forecast overlay</span>'; }
+        sum.innerHTML = sumHtml;
+      }
     });
 
     // When a filter is chosen from the toolbar, open every year that has a
@@ -2400,6 +2928,11 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
       lengthHtml = fmtExact(p.days) + " " + (Math.abs(p.days - 1) < 0.001 ? "day" : "days") + "<small>exact elapsed time</small>";
     }
     var title = p.type === "preorder" ? "Pre-order offer" : p.type === "ongoing" ? "On sale now · Steam Winter Sale" : "Sale period #" + p.id;
+    var dlgTags = p.tags.map(function (t) { return '<span class="tag tag--' + t.key + '">' + escHtml(t.label) + '</span>'; });
+    var bdayYear = birthdayYearCovered(p);
+    if (bdayYear) {
+      dlgTags.push('<span class="tag tag--birthday">' + (bdayYear === RELEASE_YEAR ? "Covers release day · Aug 29" : "Covers " + ordinal(bdayYear - RELEASE_YEAR) + " birthday") + '</span>');
+    }
     dialogKicker.textContent = kickerFor(p) + " · " + p.startYear;
     dialogBody.innerHTML =
       '<div class="dialog-hero">' +
@@ -2414,7 +2947,7 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
         '<span class="dialog-was">was ' + fmtMoney(p.regular) + '</span>' +
         '<span class="dialog-save">Save ' + fmtMoney(savings) + ' · ' + p.cut + '% off</span>' +
       '</div>' +
-      (p.tags.length ? '<div class="dialog-tags">' + p.tags.map(function (t) { return '<span class="tag tag--' + t.key + '">' + escHtml(t.label) + '</span>'; }).join("") + '</div>' : "") +
+      (dlgTags.length ? '<div class="dialog-tags">' + dlgTags.join("") + '</div>' : "") +
       '<dl class="dialog-grid">' +
         '<div><dt>Starts (UTC)</dt><dd>' + fmtDateTs(p.startTs) + '<small>' + fmtTimeTs(p.startTs) + ' UTC</small></dd></div>' +
         '<div><dt>Ends (UTC)</dt><dd>' + endHtml + '</dd></div>' +
@@ -2444,6 +2977,7 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
   function showDialog(id) {
     var p = byId.get(Number(id));
     if (!p) { return; }
+    if (infoDialog && infoDialog.open) { infoDialog.close(); }
     dialogId = p.id;
     populateDialog(p);
     updateDialogNav();
@@ -2464,9 +2998,17 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
   }
 
   calendarRoot.addEventListener("click", function (e) {
-    var btn = e.target.closest ? e.target.closest(".day.is-sale") : null;
-    if (!btn || btn.disabled || btn.classList.contains("is-dimmed")) { return; }
-    openDialog(Number(btn.dataset.saleId));
+    if (!e.target.closest) { return; }
+    var fcBtn = e.target.closest(".day.is-forecast");
+    if (fcBtn) { openForecastInfo(fcBtn.dataset.forecastId); return; }
+    var saleBtn = e.target.closest(".day.is-sale");
+    if (saleBtn) {
+      if (saleBtn.disabled || saleBtn.classList.contains("is-dimmed")) { return; }
+      openDialog(Number(saleBtn.dataset.saleId));
+      return;
+    }
+    var bdayBtn = e.target.closest("button.day.is-birthday");
+    if (bdayBtn) { openBirthdayInfo(Number(bdayBtn.dataset.birthday)); }
   });
   salesBody.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest(".inspect-btn") : null;
@@ -2482,8 +3024,10 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
     else if (e.key === "ArrowRight" && !dialogNext.disabled) { e.preventDefault(); stepDialog(1); }
   });
   dialog.addEventListener("close", function () {
-    document.body.classList.remove("modal-open");
     dialogId = null;
+    window.setTimeout(function () {
+      if (!document.querySelector("dialog[open]")) { document.body.classList.remove("modal-open"); }
+    }, 0);
   });
   dialogBody.addEventListener("click", function (e) {
     var link = e.target.closest ? e.target.closest("[data-dialog-ledger]") : null;
@@ -2502,6 +3046,338 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
       if (inspect) { inspect.focus({ preventScroll: true }); }
     }, 70);
   });
+
+  /* ------------------------------------------------------------------ *
+   *  Info dialog: 2027 forecast & birthday notes
+   * ------------------------------------------------------------------ */
+  var infoDialog = $("#infoDialog");
+  var infoBody = $("#infoBody");
+  var infoScroll = $("#infoScroll");
+  var infoKicker = $("#infoKicker");
+  var infoPrev = $("#infoPrev");
+  var infoNext = $("#infoNext");
+  var infoCount = $("#infoCount");
+  var infoNav = $("#infoNav");
+  var infoMode = null;
+  var infoForecastId = null;
+  var infoBirthdayYear = null;
+
+  function confidenceClass(c) { return "fc-conf fc-conf--" + c; }
+
+  function forecastSourceHtml(f) {
+    if (f.sourceHref.charAt(0) === "#") {
+      return '<button type="button" class="dialog-link dialog-link--btn" data-info-goto="' + escHtml(f.sourceHref.slice(1)) + '">' + escHtml(f.sourceLabel) + ' ' + SVG_RIGHT + '</button>';
+    }
+    return '<a class="dialog-link" href="' + escHtml(f.sourceHref) + '" target="_blank" rel="noopener">' + escHtml(f.sourceLabel) + ' ' + SVG_EXT + '</a>';
+  }
+
+  function forecastDialogBody(f) {
+    var evidenceHtml = f.evidence.map(function (line) { return "<li>" + escHtml(line) + "</li>"; }).join("");
+    return '<div class="dialog-hero">' +
+        '<div class="dialog-cut dialog-cut--fc fc-' + f.kind + '" aria-hidden="true">' + fmtCut(f.cut) + '<small>forecast</small></div>' +
+        '<div class="dialog-headline">' +
+          '<p class="fc-dialog-tags fc-' + f.kind + '"><span class="fc-kind">' + escHtml(f.kindLabel) + '</span><span class="' + confidenceClass(f.confidence) + '">' + escHtml(f.confidenceLabel) + ' confidence</span></p>' +
+          '<h2 class="dialog-title" id="infoTitle">' + escHtml(f.title) + '</h2>' +
+          '<p class="dialog-sub">' + escHtml(f.datesLabel) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fc-dialog-status"><span class="fc-status-dot fc-status-dot--' + f.kind + '" aria-hidden="true"></span>' + escHtml(f.statusLabel) + '</div>' +
+      '<p class="fc-dialog-body">' + escHtml(f.body) + '</p>' +
+      '<dl class="dialog-grid dialog-grid--forecast">' +
+        '<div><dt>Forecast window</dt><dd>' + escHtml(f.datesLabel) + '<small>dashed cells on the 2027 calendar</small></dd></div>' +
+        '<div><dt>Expected discount</dt><dd>' + fmtCut(f.cut) + ' off<small>' + fmtMoney(meta.regularPrice) + ' → ' + fmtMoney(f.price) + ' expected (USD)</small></dd></div>' +
+        '<div><dt>Typical length</dt><dd>' + escHtml(f.lengthLabel) + '<small>modelled from past Absolver sales</small></dd></div>' +
+        '<div><dt>Confidence</dt><dd>' + escHtml(f.confidenceLabel) + '<small>' + escHtml(f.statusLabel) + '</small></dd></div>' +
+      '</dl>' +
+      '<div class="fc-evidence"><h3>Why this window</h3><ul>' + evidenceHtml + '</ul></div>' +
+      '<p class="dialog-note dialog-note--forecast"><strong>Unofficial forecast.</strong> This is independent analysis of Absolver\'s recorded sale history, Devolver Digital\'s recent publisher-sale timing and Valve\'s published Steam Sale calendar — not an announcement by Valve, Sloclap or Devolver Digital. Dates, discounts and sale lengths are ultimately set by the publisher.</p>' +
+      '<div class="dialog-links">' +
+        '<button type="button" class="dialog-link dialog-link--btn" data-info-calendar="2027">' + SVG_CAL + 'Show 2027 on the calendar ' + SVG_RIGHT + '</button>' +
+        forecastSourceHtml(f) +
+      '</div>';
+  }
+
+  function birthdayDialogBody(year) {
+    var age = year - RELEASE_YEAR;
+    var isRelease = year === 2017;
+    var isTen = year === 2027;
+    var key = year + BIRTHDAY_SUFFIX;
+    var saleId = dayMap.get(key);
+    var saleHtml;
+    if (saleId != null) {
+      var sp = byId.get(saleId);
+      saleHtml = "Yes — " + fmtCut(sp.cut) + " off<small>recorded sale period #" + sp.id + " · " + fmtMoney(sp.price) + (sp.type === "preorder" ? " pre-order price" : "") + "</small>";
+    } else if (isTen && forecastOn && forecastByDate.has(key)) {
+      saleHtml = "No recorded sale<small>the 2027 forecast flags Aug 26 – Sep 2 as a speculative anniversary window</small>";
+    } else {
+      saleHtml = "No recorded sale<small>no discount was running on this date</small>";
+    }
+    var dow = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, 7, 29)));
+    var title = isRelease ? "Release day · Absolver launches" : "Absolver's " + ordinal(age) + " birthday";
+    var sub = isRelease ? "August 29, 2017 · Tuesday" : (isTen ? "August 29, 2027 · " + dow + " · the 10th anniversary" : "August 29, " + year + " · " + dow);
+    var cutMain = isRelease ? "2017" : String(age);
+    var cutSmall = isRelease ? "release" : "years";
+    var bdayFact = isRelease
+      ? "Release day<small>the birthday hat marks launch day, Aug 29, 2017</small>"
+      : (isTen
+        ? "10th anniversary<small>the milestone birthday — golden “10” hat</small>"
+        : ordinal(age) + " birthday<small>hat on the calendar · " + (age === 1 ? "first birthday" : ordinal(age) + " since launch") + "</small>");
+    var note = isRelease
+      ? "Absolver launched on Tuesday, August 29, 2017. The release day also closed the pre-order offer, which had run since July 19, 2017 at −10% ($26.99). Birthday hats mark August 29 in every year on the calendar, whether or not a sale was running."
+      : "Birthday hats mark August 29 in every year on the calendar, whether or not a discount was running. Absolver launched on August 29, 2017" + (isTen ? "; its 10th anniversary falls on Sunday, August 29, 2027 — the golden “10” hat is on that day in 2027." : "; this date is its " + ordinal(age) + " birthday.");
+    return '<div class="dialog-hero">' +
+        '<div class="dialog-cut dialog-cut--bday" aria-hidden="true">' + cutMain + '<small>' + cutSmall + '</small></div>' +
+        '<div class="dialog-headline">' +
+          '<h2 class="dialog-title" id="infoTitle">' + escHtml(title) + '</h2>' +
+          '<p class="dialog-sub">' + escHtml(sub) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bday-dialog-strip">' +
+        '<span class="bday-dialog-hat" aria-hidden="true">' + HAT_SVG + '</span>' +
+        '<span>' + (isRelease ? 'Release day — the first hat on the calendar.' : 'Absolver\'s birthday · Aug 29 · ' + (isTen ? '10 years old in 2027' : 'year ' + age + ' since launch')) + '</span>' +
+      '</div>' +
+      '<dl class="dialog-grid">' +
+        '<div><dt>Date (UTC)</dt><dd>' + fmtDate(year + "-08-29T00:00:00Z") + '<small>' + dow + ' · marked every year on Aug 29</small></dd></div>' +
+        '<div><dt>' + (isRelease ? 'Birthday mark' : 'Birthday') + '</dt><dd>' + bdayFact + '</dd></div>' +
+        '<div><dt>On sale that day?</dt><dd>' + saleHtml + '</dd></div>' +
+        '<div><dt>Birthday hat</dt><dd>' + (isTen ? 'Golden hat + “10” badge' : 'Party hat') + '<small>' + (isTen ? 'the 10th-anniversary treatment in 2027' : 'shown on August 29 in every year') + '</small></dd></div>' +
+      '</dl>' +
+      '<p class="dialog-note">' + note + '</p>' +
+      '<div class="dialog-links">' +
+        '<a class="dialog-link" href="' + meta.steamUrl + '" target="_blank" rel="noopener">Absolver on Steam ' + SVG_EXT + '</a>' +
+        '<button type="button" class="dialog-link dialog-link--btn" data-info-calendar="' + year + '">' + SVG_CAL + 'Show ' + year + ' on the calendar ' + SVG_RIGHT + '</button>' +
+      '</div>';
+  }
+
+  function updateInfoNav() {
+    var idx = infoMode === "forecast" ? forecastIndexById[infoForecastId] : -1;
+    if (idx == null) { idx = -1; }
+    infoPrev.disabled = idx <= 0;
+    infoNext.disabled = idx < 0 || idx >= FORECASTS.length - 1;
+    infoCount.textContent = idx >= 0 ? (idx + 1) + " / " + FORECASTS.length : "";
+    infoPrev.setAttribute("aria-label", idx > 0 ? "Previous forecast: " + FORECASTS[idx - 1].title : "No previous forecast");
+    infoNext.setAttribute("aria-label", idx >= 0 && idx < FORECASTS.length - 1 ? "Next forecast: " + FORECASTS[idx + 1].title : "No next forecast");
+  }
+  function showInfoModal() {
+    if (dialog.open) { dialog.close(); }
+    if (!infoDialog.open) {
+      infoDialog.showModal();
+      document.body.classList.add("modal-open");
+    }
+    infoScroll.scrollTop = 0;
+  }
+  function openForecastInfo(id) {
+    var f = forecastById[id];
+    if (!f) { return; }
+    hideTip();
+    infoMode = "forecast";
+    infoForecastId = id;
+    infoBirthdayYear = null;
+    infoKicker.textContent = "2027 forecast · " + f.kindLabel;
+    infoBody.innerHTML = forecastDialogBody(f);
+    infoNav.hidden = false;
+    updateInfoNav();
+    showInfoModal();
+  }
+  function openBirthdayInfo(year) {
+    hideTip();
+    infoMode = "birthday";
+    infoForecastId = null;
+    infoBirthdayYear = year;
+    infoKicker.textContent = "Absolver's birthday · August 29";
+    infoBody.innerHTML = birthdayDialogBody(year);
+    infoNav.hidden = true;
+    showInfoModal();
+  }
+  function stepInfo(delta) {
+    if (infoMode !== "forecast") { return; }
+    var idx = forecastIndexById[infoForecastId];
+    var next = FORECASTS[idx + delta];
+    if (next) { openForecastInfo(next.id); }
+  }
+  if (infoDialog) {
+    $("#infoClose").addEventListener("click", function () { infoDialog.close(); });
+    infoPrev.addEventListener("click", function () { stepInfo(-1); });
+    infoNext.addEventListener("click", function () { stepInfo(1); });
+    infoDialog.addEventListener("click", function (e) { if (e.target === infoDialog) { infoDialog.close(); } });
+    infoDialog.addEventListener("keydown", function (e) {
+      if (infoMode !== "forecast") { return; }
+      if (e.key === "ArrowLeft" && !infoPrev.disabled) { e.preventDefault(); stepInfo(-1); }
+      else if (e.key === "ArrowRight" && !infoNext.disabled) { e.preventDefault(); stepInfo(1); }
+    });
+    infoDialog.addEventListener("close", function () {
+      window.setTimeout(function () {
+        if (!document.querySelector("dialog[open]")) { document.body.classList.remove("modal-open"); }
+      }, 0);
+    });
+    infoBody.addEventListener("click", function (e) {
+      if (!e.target.closest) { return; }
+      var calBtn = e.target.closest("[data-info-calendar]");
+      if (calBtn) {
+        var yr = Number(calBtn.dataset.infoCalendar);
+        infoDialog.close();
+        window.setTimeout(function () {
+          expandYear(yr, true);
+          writeHash("year-" + yr);
+          liveRegion.textContent = "Opened " + yr + " on the calendar.";
+        }, 80);
+        return;
+      }
+      var gotoBtn = e.target.closest("[data-info-goto]");
+      if (gotoBtn) {
+        var targetId = gotoBtn.dataset.infoGoto;
+        infoDialog.close();
+        window.setTimeout(function () {
+          scrollToSectionId(targetId);
+          writeHash(targetId);
+        }, 80);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  2027 forecast panel + calendar overlay toggle
+   * ------------------------------------------------------------------ */
+  var forecastPanel = $("#forecastPanel");
+  var forecastGrid = $("#forecastGrid");
+  var forecastToggle = $("#forecastToggle");
+  var forecastToggleState = $("#forecastToggleState");
+  var forecastLegendItem = $(".legend-forecast-item");
+  var yearFcNote = $("#yearFcNote");
+
+  function forecastCardHtml(f) {
+    return '<button type="button" class="forecast-card fc-' + f.kind + '" data-forecast-open="' + f.id + '" aria-label="' + escHtml(f.title + ", " + f.datesLabel + ", " + f.confidenceLabel + " confidence. Expected " + fmtCut(f.cut) + " off at " + fmtMoney(f.price) + ". " + f.statusLabel + ". Open forecast details.") + '">' +
+      '<span class="fc-card-top"><span class="fc-kind">' + escHtml(f.kindLabel) + '</span><span class="' + confidenceClass(f.confidence) + '">' + escHtml(f.confidenceLabel) + '</span></span>' +
+      '<span class="fc-card-title">' + escHtml(f.title) + '</span>' +
+      '<span class="fc-card-dates">' + escHtml(f.datesLabel) + '</span>' +
+      '<span class="fc-card-blurb">' + escHtml(f.blurb) + '</span>' +
+      '<span class="fc-card-foot"><span class="fc-price">' + fmtCut(f.cut) + ' · ' + fmtMoney(f.price) + '<small>' + escHtml(f.lengthLabel) + '</small></span><span class="fc-more">Details ' + SVG_RIGHT + '</span></span>' +
+      '</button>';
+  }
+  if (forecastGrid) {
+    forecastGrid.innerHTML = FORECASTS.map(forecastCardHtml).join("");
+    forecastGrid.addEventListener("click", function (e) {
+      var card = e.target.closest ? e.target.closest(".forecast-card") : null;
+      if (card) { openForecastInfo(card.dataset.forecastOpen); }
+    });
+  }
+  function replaceDayNode(node, html) {
+    if (!node || !node.parentNode) { return; }
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    var next = tmp.firstElementChild;
+    if (next) { node.parentNode.replaceChild(next, node); }
+  }
+  function setForecast(on, opts) {
+    opts = opts || {};
+    on = !!on;
+    forecastOn = on;
+    forecastByDate.forEach(function (fc, key) {
+      var node = calendarRoot.querySelector('[data-date="' + key + '"]');
+      if (!node) { return; }
+      replaceDayNode(node, on ? forecastCellHtml(key, fc) : forecastOffHtml(key));
+    });
+    if (forecastPanel) { forecastPanel.hidden = !on; }
+    if (forecastLegendItem) { forecastLegendItem.hidden = !on; }
+    if (yearFcNote) { yearFcNote.hidden = !on; }
+    if (forecastToggle) {
+      forecastToggle.setAttribute("aria-pressed", on ? "true" : "false");
+      forecastToggle.setAttribute("aria-label", on ? "Turn off the 2027 sale forecast" : "Turn on the 2027 sale forecast");
+      forecastToggle.classList.toggle("is-on", on);
+    }
+    if (forecastToggleState) { forecastToggleState.textContent = on ? "On" : "Off"; }
+    hideTip();
+    if (!opts.initial) { applyFilter(activeMin, { silent: true }); }
+    if (!opts.silent) {
+      liveRegion.textContent = on
+        ? "2027 sale forecast shown. Predicted days are unofficial and marked with dashed borders."
+        : "2027 sale forecast hidden. Only recorded sales are shown.";
+    }
+  }
+  if (forecastToggle) {
+    forecastToggle.addEventListener("click", function () { setForecast(!forecastOn); });
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Annual birthday countdown (auto-rolls to next Aug 29)
+   * ------------------------------------------------------------------ */
+  var bdayTargetYear = 2027;
+  function initBirthdayCountdown() {
+    var band = $("#birthday");
+    if (!band) { return; }
+    var h2 = $("#bdayHeading");
+    var daysEl = $("#bdayDays"), hoursEl = $("#bdayHours"), minsEl = $("#bdayMins"), secsEl = $("#bdaySecs");
+    var targetLabel = $("#bdayTargetLabel"), statusEl = $("#bdayStatus"), factEl = $("#bdayFactAnniv"), clockEl = $("#bdayClock");
+    if (!h2 || !daysEl || !hoursEl || !minsEl || !secsEl || !clockEl) { return; }
+    var lastState = "";
+    var lastA11y = "";
+    function tick() {
+      var now = new Date();
+      var nowMs = now.getTime();
+      var y = now.getUTCFullYear();
+      var startOfDay = Date.UTC(y, 7, 29, 0, 0, 0);
+      var endOfDay = Date.UTC(y, 7, 30, 0, 0, 0);
+      var celebrating = nowMs >= startOfDay && nowMs < endOfDay;
+      var targetYear, diffMs;
+      if (celebrating) { targetYear = y; diffMs = 0; }
+      else if (nowMs < startOfDay) { targetYear = y; diffMs = startOfDay - nowMs; }
+      else { targetYear = y + 1; diffMs = Date.UTC(y + 1, 7, 29, 0, 0, 0) - nowMs; }
+      bdayTargetYear = targetYear;
+      var totalSec = Math.max(0, Math.floor(diffMs / 1000));
+      var days = Math.floor(totalSec / 86400);
+      var hrs = Math.floor((totalSec % 86400) / 3600);
+      var mins = Math.floor((totalSec % 3600) / 60);
+      var secs = totalSec % 60;
+      daysEl.textContent = String(days);
+      hoursEl.textContent = pad2(hrs);
+      minsEl.textContent = pad2(mins);
+      secsEl.textContent = pad2(secs);
+      var age = Math.max(1, targetYear - RELEASE_YEAR);
+      var ord = ordinal(age);
+      var dateStr = "Aug 29, " + targetYear;
+      var stateKey = targetYear + ":" + (celebrating ? "1" : "0");
+      if (stateKey !== lastState) {
+        lastState = stateKey;
+        band.classList.toggle("is-celebrating", celebrating);
+        if (celebrating) {
+          h2.innerHTML = 'Happy <span class="bday-ord">' + ord + '</span> birthday, <em>Absolver!</em>';
+          targetLabel.textContent = "Today · Aug 29, " + y + " · 00:00 UTC";
+          if (statusEl) { statusEl.textContent = "Today is Absolver's " + ord + " birthday — the countdown rolls over to Aug 29, " + (y + 1) + " after today."; }
+          if (factEl) { factEl.innerHTML = "<strong>Today: " + ord + " birthday</strong> · next target Aug 29, " + (y + 1); }
+        } else {
+          h2.innerHTML = 'Absolver turns <span class="bday-ord">' + age + '</span> on <em>' + dateStr + '</em>';
+          targetLabel.textContent = dateStr + " · 00:00 UTC";
+          if (statusEl) { statusEl.textContent = "Midnight UTC, Aug 29 " + targetYear + " · next target rolls over to Aug 29, " + (targetYear + 1); }
+          if (factEl) { factEl.innerHTML = "<strong>" + ord + " anniversary</strong> · " + dateStr; }
+        }
+      }
+      var a11yKey = stateKey + ":" + Math.floor(totalSec / 60);
+      if (a11yKey !== lastA11y) {
+        lastA11y = a11yKey;
+        if (celebrating) { clockEl.setAttribute("aria-label", "Today, August 29, is Absolver's " + ord + " birthday."); }
+        else {
+          var parts = [];
+          if (days) { parts.push(days + (days === 1 ? " day" : " days")); }
+          if (hrs) { parts.push(hrs + (hrs === 1 ? " hour" : " hours")); }
+          if (mins) { parts.push(mins + (mins === 1 ? " minute" : " minutes")); }
+          if (!parts.length) { parts.push("less than a minute"); }
+          clockEl.setAttribute("aria-label", parts.join(", ") + " until Absolver's " + ord + " birthday on " + dateStr + ".");
+        }
+      }
+    }
+    tick();
+    window.setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); } });
+    var jump = $("#bdayJump");
+    if (jump) {
+      jump.addEventListener("click", function () {
+        var target = (bdayTargetYear >= RELEASE_YEAR && bdayTargetYear <= 2027) ? bdayTargetYear : 2027;
+        expandYear(target, true);
+        writeHash("year-" + target);
+        liveRegion.textContent = target === 2027 ? "Opened 2027 on the calendar — the 10th-anniversary birthday hat is on August 29." : "Opened " + target + " on the calendar.";
+      });
+    }
+  }
 
   /* ------------------------------------------------------------------ *
    *  Toolbar: print & CSV
@@ -3206,9 +4082,11 @@ window.ABSOVER_DATA = {"meta":{"game":"Absolver","appid":473690,"developer":"Slo
   /* ------------------------------------------------------------------ *
    *  Go
    * ------------------------------------------------------------------ */
+  setForecast(true, { silent: true, initial: true });
   applyFilter(0, { silent: true });
   initPlayers();
   initTracker();
+  initBirthdayCountdown();
   openFactsFromHash();
   updateScrollUi();
 })();

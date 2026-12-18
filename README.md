@@ -1,6 +1,6 @@
 # Absolver — Steam Sale Archive, Player Pulse & Calendar (2017–2027)
 
-A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `473690`) has been on sale on Steam, from the July 2017 pre-order offer through the **Steam Winter Sale ending January 4, 2027** — plus an expandable facts & statistics module (sale statistics, price patterns and player-base analysis) and a small PowerShell tracker that keeps checking the live price. It is published free on **GitHub Pages** at **https://charliedontcode.github.io/Absolver-Sales-Tracker/**, with an included **GitHub Actions workflow** that runs the tracker every day in the cloud at no cost.
+A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `473690`) has been on sale on Steam, from the July 2017 pre-order offer through the **Steam Winter Sale ending January 4, 2027** — plus an **annual birthday countdown**, a toggleable **unofficial 2027 sale forecast** (built around Devolver Digital's publisher sales and Absolver's 10th anniversary), an expandable facts & statistics module (sale statistics, price patterns and player-base analysis) and a small PowerShell tracker that keeps checking the live price. It is published free on **GitHub Pages** at **https://charliedontcode.github.io/Absolver-Sales-Tracker/**, with an included **GitHub Actions workflow** that runs the tracker every day in the cloud at no cost.
 
 **Open `index.html` in any modern browser.** Everything needed for the archive (data, styles, scripts, fonts, chart artwork and player statistics) is embedded in that single file; it works offline. No build step or server is required to view it.
 
@@ -12,7 +12,7 @@ A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `4
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The full dashboard: hero/live deal card, sale calendar, ledger, expandable facts & statistics module (overview, patterns, players & sales), sources & credits. Self-contained and works offline. |
+| `index.html` | The full dashboard: hero/live deal card, annual birthday countdown, sale calendar with birthday hats and a toggleable 2027 forecast, ledger, expandable facts & statistics module (overview, patterns, players & sales), sources & credits. Self-contained and works offline. |
 | `absolver-steam-sales.csv` | The full 75-period dataset as a spreadsheet-friendly CSV (UTF-8 with BOM). |
 | `track-absolver.ps1` | PowerShell tracker: checks Steam's live US price and updates the page's live status. Optional locally; run automatically in the cloud by the included workflow. |
 | `tracker-state.json` | Tracker state: last result, recent checks, change log and the known sale end. Seeded with the archive baseline. |
@@ -37,32 +37,63 @@ A standalone HTML dashboard documenting every time **Absolver** (Steam App ID `4
 - **Players:** all-time concurrent peak **18,921** (August 2017). Monthly average CCU fell from **1,685.0** in September 2017 to **190.3** in October 2017 (−88.7%). Yearly averages: 2018 **155.2**, 2019 **86.0**, 2020 **70.1**, 2021 **78.5**, 2022 **65.8**, 2023 **36.0**, 2024 **33.4**, 2025 **29.8**, 2026 Jan–Nov **24.8** (−16.9% vs 2025). The 2022–2026 log-linear trend is **−1.64%/month ≈ −18.0%/year**; 2018→2025 CAGR is **−21.0%/year**.
 - **Players vs sales:** sale months are noticeably busier than quiet months — 2022–2026 medians are **34.8 vs 23.6** average CCU (+48%) and **101 vs 50** peak (2.0×) — but most sale-start months only lift the monthly average modestly (median 1.04×, mean 1.16× across 59 clean starts) and spikes fade quickly (90%-era median next-month ratio 0.83×, three-month 0.78×). Deeper discounts did not reverse the long decline.
 - **Retention proxies:** **60.5%** of owners unlock the first achievement, **29.9%** become an Absolver (49.4% of starters), **21.0%** win a 1v1 duel (70.2% of Absolvers), **7.3%** kill 100 players and **1.1%** master every attack.
+- **Birthday countdown & hats:** Absolver launched **August 29, 2017**, so its **10th anniversary is August 29, 2027**. A live countdown sits directly above the calendar and automatically rolls over to the next August 29 after each birthday. Every August 29 cell from 2017 to 2027 carries a birthday-hat mark; the 2027 hat also carries a golden “10”.
+- **2027 forecast (unofficial, toggle on/off):** Seven predicted windows, all modelled at **−90% ($2.99)**: late-winter **Jan 29 – Feb 8** (medium-high); Steam Spring Sale **Mar 18–25** (high, official Steam dates); Devolver Digital publisher sale **Jun 10–23** (low-medium, modelled on the June 2026 slot); Steam Summer Sale **Jun 24 – Jul 8** (high, official Steam dates); 10th-anniversary watch **Aug 26 – Sep 2** (speculative); Steam Autumn Sale **Oct 1–8** (low-medium, 2027 dates TBA); Steam Winter Sale **Dec 16–31** (medium, 2027 dates TBA, likely continuing into January 2028). Dashed calendar cells are forecasts, not recorded sales, and are not included in the ledger, CSV or the 75-period counts. Switching **2027 forecast Off** hides the forecast panel, legend entry, 2027 note and all 80 dashed date cells; 2027’s August 29 remains a birthday-hat day.
 
-The 624.9-day “time on sale” figure, the 7-day median and 8.6-day mean cover only completed post-release sales; the pre-order offer and the 17.9-day Winter Sale are broken out separately. The calendar and ledger show all 75 periods and tag both.
+The 624.9-day “time on sale” figure, the 7-day median and 8.6-day mean cover only completed post-release sales; the pre-order offer and the 17.9-day Winter Sale are broken out separately. The calendar and ledger show all 75 recorded periods and tag both. Forecast windows are separate from those totals.
 
 ---
 
 ## What's on the page
 
 1. **Hero & live deal card** — current price, discount, start and end; when `tracker-status.js` has fresh data newer than the snapshot it shows that live result instead, and switches to a “Regular price” card when the last check found no discount.
-2. **Calendar (2017–2027)** — **each year is collapsed by default and expands when its header is clicked/tapped** (real `<button>` with `aria-expanded` / `aria-controls`). Clicking a year chip or a year bar opens that year and scrolls to it. Choosing a depth filter (50%+, 75%+, 90%) opens only the years that have matching sales. Every shaded day opens a detail dialog with exact UTC times, duration, prices and notes.
-3. **Ledger** — all 75 periods in a chronological table grouped by starting year, with exact UTC start/end timestamps, duration, discount, price, tags and notes. The ongoing Winter Sale row shows its scheduled end and full 17.92-day run.
-4. **Facts & statistics (expandable module, before Sources & credits)** — collapsed by default behind one large `Show facts & statistics` button (`aria-expanded` / `aria-controls`). Its header previews five teaser figures; clicking expands it in place to reveal three blocks with their own “Jump to” links:
+2. **Birthday countdown band (directly above the calendar)** — a big live countdown to Absolver's next birthday on **August 29 at 00:00 UTC**, with days, hours, minutes and seconds. It targets the 10th anniversary (Aug 29, 2027) today and **automatically rolls over to the 11th birthday (Aug 29, 2028) once August 29, 2027 ends** — and so on every year. On the birthday itself it switches to a celebration state and zeroes the clock. The **“Find the birthday hat in the calendar”** link opens 2027 at the calendar.
+3. **Calendar (2017–2027)** — **each year is collapsed by default and expands when its header is clicked/tapped** (real `<button>` with `aria-expanded` / `aria-controls`). Clicking a year chip or a year bar opens that year and scrolls to it. Choosing a depth filter (50%+, 75%+, 90%) opens only the years that have matching sales. Every shaded sale day opens a detail dialog with exact UTC times, duration, prices and notes. Birthday hats sit on **August 29 every year** (4 of those dates are also recorded sale days; the other years' hats are clickable birthday notes), with a golden “10” badge on 2027. See **2027 forecast & birthday controls** below for the forecast overlay.
+4. **Ledger** — all 75 recorded periods in a chronological table grouped by starting year, with exact UTC start/end timestamps, duration, discount, price, tags and notes. The ongoing Winter Sale row shows its scheduled end and full 17.92-day run. Forecast windows are intentionally not listed here.
+5. **Facts & statistics (expandable module, before Sources & credits)** — collapsed by default behind one large `Show facts & statistics` button (`aria-expanded` / `aria-controls`). Its header previews five teaser figures; clicking expands it in place to reveal three blocks with their own “Jump to” links:
    - **The numbers (Overview)** — six headline price statistics and a method note.
    - **Patterns & insights** — December streak, longest gaps, weekday starts, the 90% era, the price ladder and a year-by-year days-on-sale chart.
    - **Players & sales** — four KPI cards, an interactive monthly concurrent-player chart (Since 2022 linear bars / All-time log line, with hover/tap tooltips and a 112-row data table), a yearly-average chart, sale-month vs quiet-month comparisons, an achievement retention funnel, and a “what these numbers can and can't tell us” card.
-5. **Sources & credits** — every data source linked, plus the results of the browser API feasibility check.
+6. **Sources & credits** — every data source linked, plus the results of the browser API feasibility check and the Devolver Digital / Valve Steamworks inputs used for the 2027 forecast.
 
 Deep links work too: loading or clicking `#facts`, `#overview`, `#insights` or `#players` opens the facts module automatically and scrolls to the right place. `#calendar`, `#ledger`, `#facts` and `#sources` are in the top navigation in page order. The module stays open while you use its charts; closing it also dismisses any pinned chart tooltip.
+
+### 2027 forecast & birthday controls
+
+- **2027 forecast toggle:** a switch in the calendar toolbar, **On by default**. When on it shows the forecast panel above the year chips, the legend entry, the note inside the 2027 year and **80 dashed forecast-date buttons** on the 2027 months. Click it to switch everything off: those dates become ordinary (undimmed) days, except August 29, 2027, which stays a clickable birthday-hat day. The toggle state is announced to screen readers and the month counts / 2027 summary update (e.g. `8 forecast` becomes `—`, or `4 + 3 forecast` becomes `4 days`). Forecast windows never overwrite a recorded sale.
+- **Forecast cards:** the panel lists all seven windows with kind, confidence badge, expected cut/price, length and one-line rationale. Clicking a card — or any dashed forecast day — opens a forecast dialog with the full reasoning, evidence bullets, expected discount, modelled status, a source link and **Show 2027 on the calendar**. Previous/Next buttons or ← / → move through the seven forecasts; a **Browse the ledger** shortcut on the first card jumps to the ledger. All forecasts are labelled **unofficial** and **not an announcement** by Valve, Sloclap or Devolver Digital.
+- **Forecast colours:** dashed cells use a border/accent per kind — slate blue for Absolver's own late-winter rhythm, ochre for Valve seasonal sales, teal for Devolver Digital, and rose for the 10th-anniversary watch. The fill stays pale and hatched so it can never be mistaken for a solid recorded-sale cell.
+- **Birthday marks:** hats are placed on every August 29 (2017–2027), including sale buttons, ordinary birthday buttons and forecast cells. August 29, 2027 has the special golden hat and “10” badge. Recorded sale dialogs that cover an August 29 get a **Covers Nth birthday** tag; clicking a non-sale birthday opens a short birthday note. Hover/focus tooltips explain both hats and forecasts.
+- **Annual countdown:** the band above the calendar counts to midnight UTC on August 29, updates every second, switches to a celebration message during August 29 UTC, and resets its target year automatically the next day (2027 → 2028 → …). It does not use any network requests.
 
 ### Calendar controls
 
 - **Year headers:** click to expand or collapse. All eleven years (2017–2027) start collapsed on every page load.
-- **Depth filters:** All / 50%+ / 75%+ / 90% dim non-matching days in the calendar, hide non-matching ledger rows, keep month counts and year summaries in sync, and auto-expand years with matches when you click a filter.
+- **Depth filters:** All / 50%+ / 75%+ / 90% dim non-matching recorded sale days in the calendar, hide non-matching ledger rows, keep month counts and year summaries in sync, and auto-expand years with matches when you click a filter. Forecast cells (all modelled at −90%) stay visible while the forecast toggle is on.
 - **Year chips / year bars:** open the target year and jump to it.
-- **Sale dialog:** exact start and end UTC timestamps, duration, discount, prices, tags and notes. Previous/Next buttons or ← / → keys move between periods; “Show in ledger” jumps to the matching table row.
-- **Download CSV / Print PDF:** saves the 75-row dataset or opens the print dialog. Printing temporarily clears any filter, expands every year, opens the facts module (so the printed archive includes the numbers and player analysis) and restores your previous view afterwards. Navigation and credits sections are hidden in print.
-- **Accessibility:** real buttons with descriptive labels, native modal dialog, proper table headers, skip link, visible focus outlines, reduced-motion support and live announcements for filters and year toggles.
+- **Sale dialog:** exact start and end UTC timestamps, duration, discount, prices, tags (including birthday coverage) and notes. Previous/Next buttons or ← / → keys move between periods; “Show in ledger” jumps to the matching table row.
+- **Download CSV / Print PDF:** saves the 75-row recorded dataset or opens the print dialog. Printing temporarily clears any filter, expands every year and opens the facts module (so the printed archive includes the numbers and player analysis) and restores your previous view afterwards; the forecast panel/days print only if the forecast toggle is on. Navigation, countdown band and credits sections are hidden in print.
+- **Accessibility:** real buttons with descriptive labels, native modal dialogs, proper table headers, skip link, visible focus outlines, reduced-motion support and live announcements for filters, year toggles and the forecast toggle.
+
+---
+
+## 2027 forecast: method, evidence & caveats
+
+The seven forecast windows are **unofficial, rule-based editorial predictions** (hard-coded in the page script), not leaks, scraped future data or announcements. Each assumes the recent **−90% ($2.99)** standard; the expected lengths are modelled ranges, not promises.
+
+| # | Window | Dates shown | Confidence | Basis |
+| --- | --- | --- | --- | --- |
+| 1 | Late-winter sale window | Jan 29 – Feb 8, 2027 | Medium-high | Every prior Winter Sale (9 of 9) was followed by another Absolver discount 12–42 days later (median ≈ 32 days). In the 90% era: #63 began Jan 27, 2025 (7.00 days) and #69 began Feb 9, 2026 (7.01 days). |
+| 2 | Steam Spring Sale | Mar 18–25, 2027 | High | Valve's Steamworks calendar lists these official dates. Absolver joined the last four Spring Sales (2023–2026); the last two were −90% for 10.01 and 7.00 days. A start a few days early is possible (2025 began Mar 10). |
+| 3 | Devolver Publisher Sale (modelled) | Jun 10–23, 2027 | Low-medium | Absolver joined all three dated Devolver publisher sales on day one: May 16–23, 2024 (#55, −80%); Sep 18–25, 2025 (#66, −90%); Jun 11–25, 2026 (#71, −90%). 2026 ran 14 days into the eve of Steam's Summer Sale. **2027 Devolver dates are unannounced** — this models a June repeat; Devolver could choose May, September or October. (Devolver also ran an Autumn Sale from Oct 1, 2026, alongside Valve's; #73 ended with it on Oct 8.) |
+| 4 | Steam Summer Sale | Jun 24 – Jul 8, 2027 | High | Valve's official Steamworks dates. Absolver had a June/early-July sale every year 2018–2026, including 20.81 days in 2025 and 28.00 days in 2026 at −90%. In 2026 the run started two weeks early with Devolver's sale and continued straight through Summer Sale; if repeated, windows 3 and 4 merge into one continuous run. |
+| 5 | 10th-anniversary sale watch | Aug 26 – Sep 2, 2027 | Speculative | Absolver ran Aug 29-timed sales in 2019 (#20, started on the date, −75%), 2022 (#43, started on the date, −80%) and 2024 (#58, Aug 26–Sep 2, covering the birthday, −80%). It skipped anniversary sales in 2020, 2021, 2023, 2025 and 2026. The 10th anniversary (Aug 29, 2027) is a plausible marketing hook, but nothing has been announced. |
+| 6 | Steam Autumn Sale (modelled) | Oct 1–8, 2027 | Low-medium | Valve listed 2027 Autumn Sale dates as TBA on Dec 18, 2026. The last two ran Sep 29 – Oct 6, 2025 and Oct 1–8, 2026. Absolver has been on sale every autumn; its 17.01-day 2026 run ended with the Autumn Sale. |
+| 7 | Steam Winter Sale (modelled) | Dec 16–31, 2027 | Medium | December is Absolver's only 10-for-10 month (a sale in every December 2017–2026), and recent Winter Sales ran 18–21 days from mid-December into early January at −90%. Valve had not dated Winter 2027 at check time; the dashed cells show the modelled opening stretch only — the likely early-January 2028 tail falls outside this calendar's Dec 31, 2027 edge. |
+
+**How to read it:** confidence labels are subjective editorial ratings; “official Steam dates” means Valve has announced the seasonal event, while Absolver's participation and discount are still forecasts (participation is voluntary). Dates for publisher sales and unannounced Valve events are modelled windows, not exact start/end times. The forecast ignores potential surprises (a publisher anniversary event at another date, a price change, a free weekend or a delisting). Treat it as a planning aid, not a guarantee.
+
+**Birthdays:** August 29 is Absolver's launch date (2017) and is marked with a party-hat icon on every year's calendar. In 2027 the hat is gold and carries a “10” badge for the 10th anniversary. Four August 29 dates coincide with recorded sales (2017 pre-order, 2019, 2022, 2024); the others (2018, 2020, 2021, 2023, 2025, 2026) are clickable birthday notes. The countdown above the calendar counts to **00:00 UTC** on August 29 and recalculates its next target automatically after each birthday (it is presentational and independent of the archival data).
 
 ---
 
@@ -194,13 +225,15 @@ These hosts do not read `.github/workflows`, so there is **no free daily cloud c
 - **Winter Sale 2026 (period #75):** starts December 17, 2026 at 19:54:13 UTC, −90%, $2.99, ends **January 4, 2027 at 18:00 UTC** (scheduled; 17.92 days). It crosses New Year and appears in both the 2026 and 2027 calendar blocks.
 - **Price ladder note:** 75%-off sales were $7.50 for the first one (February 2019, rounded from $7.4975) and $7.49 for the 18 that followed (May 2019 onward). Every −90% sale has been $2.99.
 - **Player data:** SteamCharts monthly chart (fetched December 18, 2026), Valve `GetNumberOfCurrentPlayers` (31 at December 17, 2026 · 23:54 UTC), Valve `GetGlobalAchievementPercentagesForApp` (22 achievements), Steam Community achievements page and Steam store page/appdetails review summary. See the player analysis section above for definitions and caveats.
-- **Artwork & fonts:** Absolver's Steam library artwork (© Sloclap / Devolver Digital) embedded as a data URI. Bodoni Moda, Manrope and IBM Plex Mono from Google Fonts (SIL Open Font License) embedded as base64 WOFF2. Icons are original inline SVG.
+- **2027 forecast inputs:** Valve's Steamworks upcoming-events calendar (official 2027 Spring Sale Mar 18–25 and Summer Sale Jun 24 – Jul 8; Autumn and Winter listed as TBA when checked Dec 18, 2026); dated Devolver Digital publisher sales (15th Anniversary Steam Publisher Sale May 16–23, 2024; Publisher Sale Sep 18–25, 2025; 2026 Publisher Sale Jun 11–25, 2026; Autumn Sale from Oct 1, 2026); and Absolver's recorded 75-period history above. Forecasting rules, confidence labels and caveats are documented in the forecast section; forecast windows are not added to the ledger, CSV or the 75 recorded periods.
+- **Birthdays:** Sloclap/Steam release date August 29, 2017. Birthday hats are rendered on August 29 for each calendar year 2017–2027 (sale buttons, forecast cells or clickable birthday-note buttons) and do not alter sale data. The countdown uses the visitor's clock, targeting midnight UTC on the next August 29; its static no-script fallback (254 days, 00:00:00) is replaced by live values as soon as the page loads.
+- **Artwork & fonts:** Absolver's Steam library artwork (© Sloclap / Devolver Digital) embedded as a data URI. Bodoni Moda, Manrope and IBM Plex Mono from Google Fonts (SIL Open Font License) embedded as base64 WOFF2. Icons and the birthday-hat SVG are original inline SVG.
 
 ### CSV columns
 
 `sale_id, type, status, start_utc, end_utc, duration_days, discount_percent, sale_price_usd, regular_price_usd, notes`
 
-`type` is `preorder`, `sale` or `ongoing`; `status` is `completed` or `ongoing`. All 75 rows now include end and duration; row 75 has `status = ongoing`, `end_utc = 2027-01-04T18:00:00Z`, `duration_days = 17.92` and a note explaining that the date is Steam's promotion end and the time follows Valve's Winter Sale schedule. The browser's **Download CSV** button generates the same 75-row data live.
+`type` is `preorder`, `sale` or `ongoing`; `status` is `completed` or `ongoing`. All 75 rows include end and duration; row 75 has `status = ongoing`, `end_utc = 2027-01-04T18:00:00Z`, `duration_days = 17.92` and a note explaining that the date is Steam's promotion end and the time follows Valve's Winter Sale schedule. The browser's **Download CSV** button generates the same 75-row data live. Forecast windows are deliberately excluded from the CSV because they are not recorded sales; their reasoning is in the calendar panel and above.
 
 ---
 
@@ -210,11 +243,14 @@ These hosts do not read `.github/workflows`, so there is **no free daily cloud c
 - The tracker (local script or GitHub Actions workflow) updates only `tracker-status.js` / `tracker-state.json`; `index.html` itself is not rewritten. The included GitHub Actions workflow runs in the cloud on GitHub and commits refreshed status files automatically.
 - All player metrics are proxies from public concurrent-player and achievement data, not official sales or player-base disclosures. Rounded figures may differ slightly from raw values; percentages may not sum to 100%.
 - Absolver is © Sloclap, published by Devolver Digital. Steam, SteamDB, IsThereAnyDeal and SteamCharts are trademarks or services of their respective owners. This is an independent, unofficial archive and is not affiliated with or endorsed by any of them. Game names and artwork belong to their respective owners.
+- The **2027 sale forecast is unofficial editorial analysis**, not an announcement by Valve, Sloclap or Devolver Digital; predicted windows, discounts and lengths may be wrong, and publisher participation in Valve events is voluntary. Birthday hats mark August 29 each year as a presentational anniversary device (release day in 2017; 10th anniversary in 2027).
 
 ### Source links
 
 - IsThereAnyDeal — Absolver price history: <https://isthereanydeal.com/game/absolver/history/>
-- Steam store — Absolver: <https://store.steampowered.com/app/473690/>
+- Valve Steamworks — upcoming Steam sales & fests (2027 dates): <https://partner.steamgames.com/doc/marketing/upcoming_events?l=english>
+- Devolver Digital — 15th Anniversary Steam Publisher Sale (May 16–23, 2024): <https://devolverdigital.com/propaganda/devolvers-15th-anniversary-steam-publisher-sale>
+- Steam store — Absolver (released Aug 29, 2017; US storefront): <https://store.steampowered.com/app/473690/>
 - Steam Web API — current players: <https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=473690>
 - Steam Web API — global achievement percentages: <https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=473690&format=json>
 - Steam Community — achievements: <https://steamcommunity.com/achievements/473690>
