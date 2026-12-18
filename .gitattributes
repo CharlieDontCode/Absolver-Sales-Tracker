@@ -1,0 +1,4 @@
+# Keep generated tracker files LF-only so GitHub Actions runs do not create
+# line-ending-only diffs and empty commits.
+tracker-state.json text eol=lf
+tracker-status.js text eol=lf

@@ -1,0 +1,46 @@
+name: Track Absolver Steam sale
+
+# Runs the PowerShell tracker in the cloud once a day and commits the refreshed
+# tracker-status.js / tracker-state.json, so a GitHub Pages copy stays live.
+# Enable it under Settings -> Actions -> General -> Workflow permissions:
+# "Read and write permissions". You can also run it manually from the Actions tab.
+
+on:
+  push:
+    paths:
+      - "track-absolver.ps1"
+      - ".github/workflows/track-sale.yml"
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: absolver-sale-tracker
+  cancel-in-progress: false
+
+jobs:
+  check-price:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check Absolver's US Steam price
+        shell: pwsh
+        run: ./track-absolver.ps1 -Quiet
+
+      - name: Commit refreshed tracker files
+        shell: bash
+        run: |
+          if git diff --quiet -- tracker-state.json tracker-status.js; then
+            echo "No tracker changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracker-state.json tracker-status.js
+          git commit -m "Update Absolver sale tracker status"
+          git push origin HEAD:${{ github.event.repository.default_branch }}
