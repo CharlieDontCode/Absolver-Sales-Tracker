@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lastCheckedAt": "2026-12-23T16:37:23Z",
+  "lastCheckedAt": "2026-12-24T16:29:41Z",
   "onSale": true,
   "discountPercent": 90,
   "finalFormatted": "$2.99",
@@ -10,15 +10,8 @@
   "currency": "USD",
   "saleSince": "2026-12-17T19:54:13Z",
   "saleEnd": "2027-01-04T18:00:00Z",
-  "checkCount": 14,
+  "checkCount": 15,
   "history": [
-    {
-      "at": "2026-12-17T23:04:22Z",
-      "onSale": true,
-      "discountPercent": 90,
-      "price": "$2.99",
-      "regular": "$29.99"
-    },
     {
       "at": "2026-12-17T23:34:18Z",
       "onSale": true,
@@ -105,6 +98,13 @@
     },
     {
       "at": "2026-12-23T16:37:23Z",
+      "onSale": true,
+      "discountPercent": 90,
+      "price": "$2.99",
+      "regular": "$29.99"
+    },
+    {
+      "at": "2026-12-24T16:29:41Z",
       "onSale": true,
       "discountPercent": 90,
       "price": "$2.99",
